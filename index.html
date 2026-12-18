@@ -460,14 +460,13 @@
 
     #loadingOverlay {
       display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
       position: fixed;
       inset: 0;
       z-index: 99999;
       background-color: #141414;
-      display: flex;
       flex-direction: column;
       justify-content: space-between;
       transition: opacity 0.45s ease, visibility 0.45s ease;
@@ -490,7 +489,7 @@
 </head>
 <body class="bg-[#1E1E1E] text-[#F4F4F0] antialiased selection:bg-[#72FA7A] selection:text-[#111111] pr-0 md:pr-14">
 
-  <!-- LOADING SCREEN -->
+  <!-- LOADING SCREEN (Disabled via CSS) -->
   <div id="loadingOverlay" aria-label="Loading portfolio">
     <div class="w-full grid grid-cols-2 md:grid-cols-4 border-b border-[#2E2E2E] shrink-0">
       <div class="p-4 sm:p-6 border-r border-[#2E2E2E] flex items-center gap-2 font-mono-tech text-[10px] sm:text-xs text-[#72FA7A] uppercase tracking-widest">
@@ -586,9 +585,13 @@
 
     <div class="relative z-10 w-full max-w-[1440px] mx-auto min-h-[calc(100vh-2rem)] sm:min-h-[calc(100vh-4rem)] border border-[#2E2E2E]/90 grid grid-cols-2 md:grid-cols-4 grid-rows-[auto_1fr_auto_auto] bg-[#1E1E1E]/25 backdrop-blur-[2px]">
       <div class="col-span-1 border-r border-b border-[#2E2E2E]/90 p-0 flex items-start justify-start relative">
-        <a href="#profile" data-slot="hero-avatar" data-cursor="PROFILE" data-parallax="8" class="image-drop-slot slot-crosshair w-16 h-16 sm:w-28 sm:h-28 md:w-32 md:h-32 border-r border-b border-dashed border-white/25 p-1.5 sm:p-2 flex flex-col justify-between group cursor-pointer shrink-0">
-          <span class="font-mono-tech text-[7px] sm:text-[9px] tracking-wider text-white/45 uppercase">HOST-AVATAR</span>
-          <span class="font-mono-tech text-[7px] sm:text-[9px] tracking-wider text-white/40 uppercase self-end group-hover:text-[#72FA7A]">1:1</span>
+        <!-- HERO AVATAR -->
+        <a href="#profile" data-slot="hero-avatar" data-cursor="PROFILE" data-parallax="8" class="image-drop-slot slot-crosshair w-16 h-16 sm:w-28 sm:h-28 md:w-32 md:h-32 border-r border-b border-dashed border-white/25 overflow-hidden relative flex flex-col justify-between group cursor-pointer shrink-0">
+          <img src="Untitled21_20260724101551.png" alt="Host Avatar" class="absolute inset-0 w-full h-full object-cover z-0" onerror="this.style.display='none'" />
+          <div class="relative z-10 p-1.5 sm:p-2 w-full h-full flex flex-col justify-between bg-black/20">
+            <span class="font-mono-tech text-[7px] sm:text-[9px] tracking-wider text-white/80 uppercase drop-shadow">HOST-AVATAR</span>
+            <span class="font-mono-tech text-[7px] sm:text-[9px] tracking-wider text-white/75 uppercase self-end group-hover:text-[#72FA7A] drop-shadow">1:1</span>
+          </div>
         </a>
         <div class="p-2 sm:p-3 flex flex-col items-start gap-1.5 sm:gap-2">
           <span class="topo-surface topo-surface-mint inline-flex items-center gap-1.5 px-1.5 sm:px-2 py-0.5 bg-[#252525]/90 border border-[#72FA7A]/60 text-[#72FA7A] font-mono-tech text-[9px] sm:text-[10px] font-bold tracking-widest uppercase">
@@ -731,40 +734,56 @@
                     <span>&hearts;</span><span id="portraitClickCounter">00</span>
                   </div>
 
-                  <div id="portraitStage1" data-slot="profile-portrait-stage-1" class="image-drop-slot slot-crosshair relative w-full h-full border border-dashed border-white/25 p-3 flex flex-col justify-between">
-                    <div class="font-mono-tech text-[9px] tracking-widest text-white/45 uppercase">STAGE-01 // DEFAULT</div>
-                    <div class="text-center px-2">
-                      <p class="font-mono-tech text-[10px] sm:text-[11px] uppercase text-white/65">[ Portrait Placeholder — Stage 1 ]</p>
-                      <p class="text-[10px] text-white/40 mt-0.5">Click to poke &bull; or use Color Bucket</p>
+                  <!-- GANTI src="placeholder-portrait-1.png" -->
+                  <div id="portraitStage1" data-slot="profile-portrait-stage-1" class="image-drop-slot slot-crosshair relative w-full h-full border border-dashed border-white/25 overflow-hidden">
+                    <img src="" alt="Portrait Stage 1" class="absolute inset-0 w-full h-full object-cover z-0" onerror="this.style.display='none'" />
+                    <div class="relative z-10 w-full h-full p-3 flex flex-col justify-between">
+                      <div class="font-mono-tech text-[9px] tracking-widest text-white/45 uppercase">STAGE-01 // DEFAULT</div>
+                      <div class="text-center px-2">
+                        <p class="font-mono-tech text-[10px] sm:text-[11px] uppercase text-white/65">[ Portrait Placeholder — Stage 1 ]</p>
+                        <p class="text-[10px] text-white/40 mt-0.5">Click to poke &bull; or use Color Bucket</p>
+                      </div>
+                      <div class="flex justify-between font-mono-tech text-[9px] text-white/40 uppercase"><span>NEXT: 05</span><span>@FATHANISTY</span></div>
                     </div>
-                    <div class="flex justify-between font-mono-tech text-[9px] text-white/40 uppercase"><span>NEXT: 05</span><span>@FATHANISTY</span></div>
                   </div>
 
-                  <div id="portraitStage2" data-slot="profile-portrait-stage-2" class="hidden image-drop-slot slot-crosshair relative w-full h-full border border-dashed border-[#2859FF] bg-[#161B2E] p-3 flex flex-col justify-between">
-                    <div class="font-mono-tech text-[9px] tracking-widest text-[#72FA7A] uppercase">STAGE-02 // FLUSTERED</div>
-                    <div class="text-center px-2">
-                      <p class="font-mono-tech text-[10px] sm:text-[11px] uppercase text-[#72FA7A]">[ Portrait Placeholder — Stage 2 ]</p>
-                      <p class="text-[10px] text-white/55 mt-0.5">Unlocked at 5 clicks!</p>
+                  <!-- GANTI src="placeholder-portrait-2.png" -->
+                  <div id="portraitStage2" data-slot="profile-portrait-stage-2" class="hidden image-drop-slot slot-crosshair relative w-full h-full border border-dashed border-[#2859FF] bg-[#161B2E] overflow-hidden">
+                    <img src="placeholder-portrait-2.png" alt="Portrait Stage 2" class="absolute inset-0 w-full h-full object-cover z-0" onerror="this.style.display='none'" />
+                    <div class="relative z-10 w-full h-full p-3 flex flex-col justify-between">
+                      <div class="font-mono-tech text-[9px] tracking-widest text-[#72FA7A] uppercase">STAGE-02 // FLUSTERED</div>
+                      <div class="text-center px-2">
+                        <p class="font-mono-tech text-[10px] sm:text-[11px] uppercase text-[#72FA7A]">[ Portrait Placeholder — Stage 2 ]</p>
+                        <p class="text-[10px] text-white/55 mt-0.5">Unlocked at 5 clicks!</p>
+                      </div>
+                      <div class="flex justify-between font-mono-tech text-[9px] text-white/50 uppercase"><span>NEXT: 50</span><span>STAGE 02</span></div>
                     </div>
-                    <div class="flex justify-between font-mono-tech text-[9px] text-white/50 uppercase"><span>NEXT: 50</span><span>STAGE 02</span></div>
                   </div>
 
-                  <div id="portraitStage3" data-slot="profile-portrait-stage-3" class="hidden image-drop-slot slot-crosshair relative w-full h-full border border-dashed border-rose-400 bg-[#26161C] p-3 flex flex-col justify-between">
-                    <div class="font-mono-tech text-[9px] tracking-widest text-rose-300 uppercase">STAGE-03 // OVERLOADED</div>
-                    <div class="text-center px-2">
-                      <p class="font-mono-tech text-[10px] sm:text-[11px] uppercase text-rose-300">[ Portrait Placeholder — Stage 3 ]</p>
-                      <p class="text-[10px] text-white/55 mt-0.5">Unlocked at 50 clicks!</p>
+                  <!-- GANTI src="placeholder-portrait-3.png" -->
+                  <div id="portraitStage3" data-slot="profile-portrait-stage-3" class="hidden image-drop-slot slot-crosshair relative w-full h-full border border-dashed border-rose-400 bg-[#26161C] overflow-hidden">
+                    <img src="placeholder-portrait-3.png" alt="Portrait Stage 3" class="absolute inset-0 w-full h-full object-cover z-0" onerror="this.style.display='none'" />
+                    <div class="relative z-10 w-full h-full p-3 flex flex-col justify-between">
+                      <div class="font-mono-tech text-[9px] tracking-widest text-rose-300 uppercase">STAGE-03 // OVERLOADED</div>
+                      <div class="text-center px-2">
+                        <p class="font-mono-tech text-[10px] sm:text-[11px] uppercase text-rose-300">[ Portrait Placeholder — Stage 3 ]</p>
+                        <p class="text-[10px] text-white/55 mt-0.5">Unlocked at 50 clicks!</p>
+                      </div>
+                      <div class="flex justify-between font-mono-tech text-[9px] text-rose-300/75 uppercase"><span>MAX LEVEL</span><span>STAGE 03</span></div>
                     </div>
-                    <div class="flex justify-between font-mono-tech text-[9px] text-rose-300/75 uppercase"><span>MAX LEVEL</span><span>STAGE 03</span></div>
                   </div>
 
-                  <div id="portraitStagePaint" data-slot="profile-portrait-paint" class="hidden image-drop-slot slot-crosshair relative w-full h-full border border-dashed border-[#72FA7A] bg-[#14261c] p-3 flex flex-col justify-between">
-                    <div class="font-mono-tech text-[9px] tracking-widest text-[#72FA7A] uppercase">STATE // PAINT SPLASHED</div>
-                    <div class="text-center px-2">
-                      <p class="font-mono-tech text-[10px] sm:text-[11px] uppercase text-[#72FA7A]">[ Paint-Splashed Placeholder ]</p>
-                      <p class="text-[10px] text-white/60 mt-0.5">Use Undo (↶) / Redo (↷) in DECK.FX</p>
+                  <!-- GANTI src="placeholder-portrait-paint.png" -->
+                  <div id="portraitStagePaint" data-slot="profile-portrait-paint" class="hidden image-drop-slot slot-crosshair relative w-full h-full border border-dashed border-[#72FA7A] bg-[#14261c] overflow-hidden">
+                    <img src="placeholder-portrait-paint.png" alt="Portrait Paint" class="absolute inset-0 w-full h-full object-cover z-0" onerror="this.style.display='none'" />
+                    <div class="relative z-10 w-full h-full p-3 flex flex-col justify-between">
+                      <div class="font-mono-tech text-[9px] tracking-widest text-[#72FA7A] uppercase">STATE // PAINT SPLASHED</div>
+                      <div class="text-center px-2">
+                        <p class="font-mono-tech text-[10px] sm:text-[11px] uppercase text-[#72FA7A]">[ Paint-Splashed Placeholder ]</p>
+                        <p class="text-[10px] text-white/60 mt-0.5">Use Undo (↶) / Redo (↷) in DECK.FX</p>
+                      </div>
+                      <div class="flex justify-between font-mono-tech text-[9px] text-[#72FA7A]/70 uppercase"><span>COLOR BUCKET</span><span>REVERTABLE</span></div>
                     </div>
-                    <div class="flex justify-between font-mono-tech text-[9px] text-[#72FA7A]/70 uppercase"><span>COLOR BUCKET</span><span>REVERTABLE</span></div>
                   </div>
                 </div>
               </div>
@@ -779,11 +798,13 @@
                 <span class="font-mono-tech text-[8px] text-white/40 uppercase shrink-0">VOL 88%</span>
               </div>
 
+              <!-- GANTI src="placeholder-strap.png" -->
               <div id="phoneStrapContainer" class="hidden sm:flex absolute -bottom-16 -right-1 z-30 flex-col items-center pointer-events-auto cursor-grab" title="Move cursor across charm to swing it!">
                 <div id="phoneStrapRig" class="flex flex-col items-center">
                   <span class="w-1 h-5 bg-[#72FA7A]"></span>
-                  <div data-slot="phone-strap-charm" class="image-drop-slot w-11 h-11 rounded-md border border-dashed border-[#72FA7A]/80 bg-[#171717] flex items-center justify-center shadow-xl">
-                    <span class="font-mono-tech text-[7px] text-white/55 text-center leading-tight">STRAP<br/>SLOT</span>
+                  <div data-slot="phone-strap-charm" class="image-drop-slot w-11 h-11 rounded-md border border-dashed border-[#72FA7A]/80 bg-[#171717] flex items-center justify-center shadow-xl overflow-hidden relative">
+                    <img src="Denia icon.jpg" alt="Phone Strap Charm" class="absolute inset-0 w-full h-full object-cover z-0" onerror="this.style.display='none'" />
+                    <span class="relative z-10 font-mono-tech text-[7px] text-white/55 text-center leading-tight">STRAP<br/>SLOT</span>
                   </div>
                 </div>
               </div>
@@ -1057,11 +1078,15 @@
             <button type="button" disabled class="px-4 py-2 bg-[#252525] border border-[#2E2E2E] font-mono-tech text-xs uppercase text-white/40 cursor-not-allowed">Read Full ToS</button>
           </div>
         </div>
+        <!-- GANTI src="placeholder-tos.jpg" -->
         <div class="lg:col-span-4 p-4 sm:p-5 bg-[#141414] border-t lg:border-t-0 border-[#2E2E2E] flex">
-          <div data-slot="tos-visual-placeholder" class="image-drop-slot slot-crosshair w-full min-h-[180px] border border-dashed border-white/25 p-4 flex flex-col justify-between">
-            <span class="font-mono-tech text-[10px] text-white/45 uppercase">TOS-VISUAL // SLOT</span>
-            <span class="font-mono-tech text-[11px] text-white/55 text-center">[ Terms of Service Image Placeholder ]</span>
-            <span class="font-mono-tech text-[9px] text-white/35 text-right uppercase">data-slot=&quot;tos-visual&quot;</span>
+          <div data-slot="tos-visual-placeholder" class="image-drop-slot slot-crosshair w-full min-h-[180px] border border-dashed border-white/25 overflow-hidden relative">
+            <img src="placeholder-tos.jpg" alt="Terms of Service Visual" class="absolute inset-0 w-full h-full object-cover z-0" onerror="this.style.display='none'" />
+            <div class="relative z-10 w-full h-full p-4 flex flex-col justify-between">
+              <span class="font-mono-tech text-[10px] text-white/45 uppercase">TOS-VISUAL // SLOT</span>
+              <span class="font-mono-tech text-[11px] text-white/55 text-center">[ Terms of Service Image Placeholder ]</span>
+              <span class="font-mono-tech text-[9px] text-white/35 text-right uppercase">data-slot=&quot;tos-visual&quot;</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1094,21 +1119,29 @@
 
           <div data-parallax="10" class="p-3 bg-[#141414] border border-[#2E2E2E] flex items-center justify-center flex-1 shadow-xl">
             <div id="vnCommsParallaxFrame" class="comms-glitch-active relative w-full aspect-[3/4] mx-auto max-w-[260px] sm:max-w-[330px]">
-              <div id="vnPortraitDefault" data-slot="vn-comms-portrait" class="image-drop-slot slot-crosshair comms-scanlines relative w-full h-full border border-dashed border-[#2859FF]/75 p-4 flex flex-col justify-between">
-                <div class="flex justify-between font-mono-tech text-[9px] sm:text-[10px] text-[#72FA7A] uppercase"><span>PORTRAIT</span><span>144.80 MHz</span></div>
-                <div class="text-center">
-                  <p class="font-mono-tech text-[11px] sm:text-xs uppercase text-white/70">[ Default Character Portrait ]</p>
-                  <p class="font-mono-tech text-[10px] text-white/40 mt-1">State: IDLE / TALKING</p>
+              <!-- GANTI src="placeholder-vn-idle.png" -->
+              <div id="vnPortraitDefault" data-slot="vn-comms-portrait" class="image-drop-slot slot-crosshair comms-scanlines relative w-full h-full border border-dashed border-[#2859FF]/75 overflow-hidden">
+                <img src="placeholder-vn-idle.png" alt="VN Default Portrait" class="absolute inset-0 w-full h-full object-cover z-0" onerror="this.style.display='none'" />
+                <div class="relative z-10 w-full h-full p-4 flex flex-col justify-between">
+                  <div class="flex justify-between font-mono-tech text-[9px] sm:text-[10px] text-[#72FA7A] uppercase"><span>PORTRAIT</span><span>144.80 MHz</span></div>
+                  <div class="text-center">
+                    <p class="font-mono-tech text-[11px] sm:text-xs uppercase text-white/70">[ Default Character Portrait ]</p>
+                    <p class="font-mono-tech text-[10px] text-white/40 mt-1">State: IDLE / TALKING</p>
+                  </div>
+                  <div class="flex justify-between font-mono-tech text-[9px] sm:text-[10px] text-white/50 uppercase"><span>SIGNAL: 98%</span><span class="text-[#2859FF] font-bold">ENCRYPTED</span></div>
                 </div>
-                <div class="flex justify-between font-mono-tech text-[9px] sm:text-[10px] text-white/50 uppercase"><span>SIGNAL: 98%</span><span class="text-[#2859FF] font-bold">ENCRYPTED</span></div>
               </div>
-              <div id="vnPortraitGift" data-slot="vn-comms-portrait-gift" class="hidden image-drop-slot slot-crosshair comms-scanlines relative w-full h-full border border-dashed border-[#72FA7A] bg-[#16261a] p-4 flex flex-col justify-between">
-                <div class="flex justify-between font-mono-tech text-[9px] sm:text-[10px] text-[#72FA7A] uppercase"><span>GIFT-REACTION</span><span>AFFECTION +1</span></div>
-                <div class="text-center">
-                  <p id="vnGiftPlaceholderLabel" class="font-mono-tech text-[11px] sm:text-xs uppercase text-[#72FA7A]">[ Gift Reaction Placeholder ]</p>
-                  <p class="font-mono-tech text-[10px] text-white/60 mt-1">Returning to default soon...</p>
+              <!-- GANTI src="placeholder-vn-gift.png" -->
+              <div id="vnPortraitGift" data-slot="vn-comms-portrait-gift" class="hidden image-drop-slot slot-crosshair comms-scanlines relative w-full h-full border border-dashed border-[#72FA7A] bg-[#16261a] overflow-hidden">
+                <img src="placeholder-vn-gift.png" alt="VN Gift Portrait" class="absolute inset-0 w-full h-full object-cover z-0" onerror="this.style.display='none'" />
+                <div class="relative z-10 w-full h-full p-4 flex flex-col justify-between">
+                  <div class="flex justify-between font-mono-tech text-[9px] sm:text-[10px] text-[#72FA7A] uppercase"><span>GIFT-REACTION</span><span>AFFECTION +1</span></div>
+                  <div class="text-center">
+                    <p id="vnGiftPlaceholderLabel" class="font-mono-tech text-[11px] sm:text-xs uppercase text-[#72FA7A]">[ Gift Reaction Placeholder ]</p>
+                    <p class="font-mono-tech text-[10px] text-white/60 mt-1">Returning to default soon...</p>
+                  </div>
+                  <div class="flex justify-between font-mono-tech text-[9px] sm:text-[10px] text-[#72FA7A]/70 uppercase"><span>STATUS: BLUSHING</span><span>&hearts;&hearts;&hearts;</span></div>
                 </div>
-                <div class="flex justify-between font-mono-tech text-[9px] sm:text-[10px] text-[#72FA7A]/70 uppercase"><span>STATUS: BLUSHING</span><span>&hearts;&hearts;&hearts;</span></div>
               </div>
             </div>
           </div>
@@ -1121,8 +1154,10 @@
         <div class="lg:col-span-7 flex flex-col gap-3 sm:gap-4">
           <div data-parallax="-5" class="p-3.5 sm:p-4 bg-[#171717] border border-[#2E2E2E] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 shadow-lg">
             <div class="relative z-10 flex items-center gap-3">
-              <div data-slot="chat-avatar" class="image-drop-slot w-10 h-10 sm:w-11 sm:h-11 border border-dashed border-white/30 flex items-center justify-center shrink-0">
-                <span class="font-mono-tech text-[7px] text-white/45">SLOT</span>
+              <!-- GANTI src="placeholder-chat-avatar.jpg" -->
+              <div data-slot="chat-avatar" class="image-drop-slot w-10 h-10 sm:w-11 sm:h-11 border border-dashed border-white/30 flex items-center justify-center shrink-0 overflow-hidden relative">
+                <img src="placeholder-chat-avatar.jpg" alt="Chat Avatar" class="absolute inset-0 w-full h-full object-cover z-0" onerror="this.style.display='none'" />
+                <span class="relative z-10 font-mono-tech text-[7px] text-white/45">SLOT</span>
               </div>
               <div>
                 <div class="flex items-center gap-2"><h3 class="text-sm font-bold">Than</h3><span class="font-mono-tech text-[10px] text-[#72FA7A]">@fathanisty</span></div>
@@ -1174,8 +1209,8 @@
     </div>
   </footer>
 
-  <!-- CV VIEWER OVERLAY -->
-  <!div id="cvModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-8">
+  <!-- CV VIEWER OVERLAY (Typo fixed: <div instead of <!div) -->
+  <div id="cvModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-8">
     <div id="cvModalBackdrop" class="modal-backdrop absolute inset-0 bg-black/85 backdrop-blur-sm cursor-pointer"></div>
     <div class="modal-panel relative z-10 w-full max-w-3xl max-h-[90vh] bg-[#1E1E1E] border border-[#72FA7A] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-4 sm:px-5 py-3.5 bg-[#171717] border-b border-[#2E2E2E] flex items-center justify-between">
@@ -1208,6 +1243,43 @@
   </div>
 
   <script>
+    // =========================================================================
+    // [EDIT DI SINI] — SUMBER GAMBAR UNTUK LOGO MARQUEE & WORKS
+    // Cukup ganti teks path file gambar di dalam tanda kutip '...'
+    // =========================================================================
+    const MEDIA_SOURCES = {
+      marqueeLogos: [
+        'placeholder-logo-1.svg',
+        'placeholder-logo-2.svg',
+        'placeholder-logo-3.svg',
+        'placeholder-logo-4.svg',
+        'placeholder-logo-5.svg',
+        'placeholder-logo-6.svg'
+      ],
+      works: {
+        '01': {
+          slide1: 'placeholder-work-01-a.jpg',
+          slide2: 'placeholder-work-01-b.jpg',
+          modal:  'placeholder-work-01-full.jpg'
+        },
+        '02': {
+          slide1: 'placeholder-work-02-a.jpg',
+          slide2: 'placeholder-work-02-b.jpg',
+          modal:  'placeholder-work-02-full.jpg'
+        },
+        '03': {
+          slide1: 'placeholder-work-03-a.jpg',
+          slide2: 'placeholder-work-03-b.jpg',
+          modal:  'placeholder-work-03-full.jpg'
+        },
+        '04': {
+          slide1: 'placeholder-work-04-a.jpg',
+          slide2: 'placeholder-work-04-b.jpg',
+          modal:  'placeholder-work-04-full.jpg'
+        }
+      }
+    };
+
     function el(tag, className, text) {
       const node = document.createElement(tag);
       if (className) node.className = className;
@@ -1461,7 +1533,7 @@
       showPortraitState(state);
     }
     function spawnHeart(x, y) {
-      const h = el('span', 'floating-heart-particle text-lg select-none', '\u2665');
+      const h = el('span', 'floating-heart-particle text-lg select-none', '♥');
       h.style.color = ['#72FA7A', '#FF5E8E', '#2859FF', '#F4F4F0'][Math.floor(Math.random() * 4)];
       h.style.left = x + 'px'; h.style.top = y + 'px';
       h.style.setProperty('--drift-x', (Math.random() * 40 - 20).toFixed(0) + 'px');
@@ -1615,8 +1687,18 @@
     const logoPopover = document.getElementById('logoFloatingPopover');
     function buildMarquee() {
       logoMarqueeTrack.replaceChildren();
-      PARTNER_LOGOS.concat(PARTNER_LOGOS).forEach((p) => {
-        const btn = el('button', 'mx-2 sm:mx-2.5 w-[160px] sm:w-[200px] h-[64px] sm:h-[72px] bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] flex items-center justify-center font-mono-tech text-[10px] sm:text-xs text-white/40 cursor-pointer shrink-0', '[LOGO SLOT]');
+      PARTNER_LOGOS.concat(PARTNER_LOGOS).forEach((p, i) => {
+        const btn = el('button', 'relative mx-2 sm:mx-2.5 w-[160px] sm:w-[200px] h-[64px] sm:h-[72px] bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] flex items-center justify-center font-mono-tech text-[10px] sm:text-xs text-white/40 cursor-pointer shrink-0 overflow-hidden');
+        btn.type = 'button';
+        const imgSrc = MEDIA_SOURCES.marqueeLogos[i % MEDIA_SOURCES.marqueeLogos.length];
+        if (imgSrc) {
+          const img = el('img', 'absolute inset-0 w-full h-full object-contain p-3 z-0');
+          img.src = imgSrc;
+          img.alt = p.name;
+          img.onerror = function() { this.style.display = 'none'; };
+          btn.appendChild(img);
+        }
+        btn.appendChild(el('span', 'relative z-10', '[LOGO SLOT]'));
         btn.addEventListener('mouseenter', () => {
           document.getElementById('popoverPartnerCode').textContent = p.code;
           document.getElementById('popoverPartnerScope').textContent = p.scope;
@@ -1721,12 +1803,23 @@
 
       const b = document.getElementById('projectModalBody');
       b.replaceChildren();
-      const heroSlot = el('div', 'image-drop-slot slot-crosshair w-full aspect-[16/9] border border-dashed border-white/25 p-4 flex flex-col justify-between');
-      heroSlot.append(
+      const media = MEDIA_SOURCES.works[w.index] || {};
+      const heroSlot = el('div', 'image-drop-slot slot-crosshair w-full aspect-[16/9] border border-dashed border-white/25 overflow-hidden relative');
+      if (media.modal) {
+        const modalImg = el('img', 'absolute inset-0 w-full h-full object-cover z-0');
+        modalImg.src = media.modal;
+        modalImg.alt = w.title;
+        modalImg.onerror = function() { this.style.display = 'none'; };
+        heroSlot.appendChild(modalImg);
+      }
+      const heroOverlay = el('div', 'relative z-10 w-full h-full p-4 flex flex-col justify-between');
+      heroOverlay.append(
         el('span', 'font-mono-tech text-[10px] text-white/50', 'MAIN VISUAL // PROJECT-' + w.index),
         el('span', 'font-mono-tech text-xs text-white/60 text-center', '[ Full Resolution Preview Placeholder ]'),
         el('span', 'font-mono-tech text-[9px] text-white/35 text-right', '16:9 CASE STUDY')
       );
+      heroSlot.appendChild(heroOverlay);
+
       const headerRow = el('div', 'flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-[#2E2E2E]');
       headerRow.append(el('h3', 'text-xl sm:text-3xl font-semibold text-[#F4F4F0]', w.title), el('span', 'font-mono-tech text-[11px] sm:text-xs text-[#72FA7A]', 'PUBLISHED // ' + w.publishDate));
       const metaGrid = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-4 py-3 border-b border-[#2E2E2E]');
@@ -1748,6 +1841,7 @@
     function renderWorks(cat) {
       worksGrid.replaceChildren();
       (cat === 'ALL' ? PORTFOLIO_WORKS : PORTFOLIO_WORKS.filter((w) => w.category === cat)).forEach((w, idx) => {
+        const media = MEDIA_SOURCES.works[w.index] || {};
         const card = el('article', 'work-card-enter group border-r border-b border-[#2E2E2E] p-4 sm:p-7 flex flex-col justify-between bg-[#1E1E1E] hover:bg-[#252525] transition-colors cursor-pointer');
         card.style.animationDelay = (idx * 65) + 'ms';
         const inner = el('div', 'relative z-10 flex flex-col justify-between h-full');
@@ -1755,10 +1849,31 @@
         top.append(el('span', 'font-mono-tech text-[10px] sm:text-xs text-[#8E8E93]', 'WORK // ' + w.index), el('span', 'topo-surface topo-surface-dark px-2.5 py-0.5 rounded-full bg-[#72FA7A] text-[#111] font-mono-tech text-[9px] sm:text-[10px] font-bold', w.category));
         const viewport = el('div', 'relative w-full aspect-[16/10] overflow-hidden border border-dashed border-white/20 mb-3.5 sm:mb-4');
         const track = el('div', 'work-slide-track' + (w.hasSecondSlide ? ' has-second-slide' : ''));
-        const slide1 = el('div', 'image-drop-slot slot-crosshair w-1/2 h-full p-3 flex flex-col justify-between shrink-0');
-        slide1.append(el('span', 'font-mono-tech text-[9px] sm:text-[10px] text-white/45', 'SLIDE 01 // PROJECT-' + w.index), el('span', 'font-mono-tech text-[9px] sm:text-[10px] text-white/35 text-center', '[ Primary Artwork Placeholder ]'), el('span', 'font-mono-tech text-[8px] sm:text-[9px] text-[#72FA7A]/70 text-right', 'HOVER TO SLIDE →'));
-        const slide2 = el('div', 'image-drop-slot slot-crosshair w-1/2 h-full p-3 flex flex-col justify-between bg-[#161B2E] shrink-0');
-        slide2.append(el('span', 'font-mono-tech text-[9px] sm:text-[10px] text-[#72FA7A]', 'SLIDE 02 // PROJECT-' + w.index), el('span', 'font-mono-tech text-[9px] sm:text-[10px] text-white/55 text-center', '[ Empty Slide 2 Placeholder ]'), el('span', 'font-mono-tech text-[8px] sm:text-[9px] text-white/40 text-right', 'CLICK FOR DETAILS'));
+
+        const slide1 = el('div', 'image-drop-slot slot-crosshair w-1/2 h-full shrink-0 relative overflow-hidden');
+        if (media.slide1) {
+          const s1Img = el('img', 'absolute inset-0 w-full h-full object-cover z-0');
+          s1Img.src = media.slide1;
+          s1Img.alt = w.title + ' Slide 1';
+          s1Img.onerror = function() { this.style.display = 'none'; };
+          slide1.appendChild(s1Img);
+        }
+        const s1Overlay = el('div', 'relative z-10 w-full h-full p-3 flex flex-col justify-between');
+        s1Overlay.append(el('span', 'font-mono-tech text-[9px] sm:text-[10px] text-white/45', 'SLIDE 01 // PROJECT-' + w.index), el('span', 'font-mono-tech text-[9px] sm:text-[10px] text-white/35 text-center', '[ Primary Artwork Placeholder ]'), el('span', 'font-mono-tech text-[8px] sm:text-[9px] text-[#72FA7A]/70 text-right', 'HOVER TO SLIDE →'));
+        slide1.appendChild(s1Overlay);
+
+        const slide2 = el('div', 'image-drop-slot slot-crosshair w-1/2 h-full bg-[#161B2E] shrink-0 relative overflow-hidden');
+        if (media.slide2) {
+          const s2Img = el('img', 'absolute inset-0 w-full h-full object-cover z-0');
+          s2Img.src = media.slide2;
+          s2Img.alt = w.title + ' Slide 2';
+          s2Img.onerror = function() { this.style.display = 'none'; };
+          slide2.appendChild(s2Img);
+        }
+        const s2Overlay = el('div', 'relative z-10 w-full h-full p-3 flex flex-col justify-between');
+        s2Overlay.append(el('span', 'font-mono-tech text-[9px] sm:text-[10px] text-[#72FA7A]', 'SLIDE 02 // PROJECT-' + w.index), el('span', 'font-mono-tech text-[9px] sm:text-[10px] text-white/55 text-center', '[ Empty Slide 2 Placeholder ]'), el('span', 'font-mono-tech text-[8px] sm:text-[9px] text-white/40 text-right', 'CLICK FOR DETAILS'));
+        slide2.appendChild(s2Overlay);
+
         track.append(slide1, slide2); viewport.appendChild(track);
         inner.append(top, viewport, el('h3', 'text-lg sm:text-xl font-semibold group-hover:text-[#72FA7A]', w.title), el('p', 'text-xs sm:text-sm text-[#8E8E93] mt-1', w.summary));
         card.appendChild(inner);
