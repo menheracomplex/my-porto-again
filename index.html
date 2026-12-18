@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fathanisty — 2026 Graphic Design Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Geist+Pixel&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-charcoal: #1e1e1e;
+      --bg-surface: #252525;
+      --bg-deep: #171717;
+      --grid-line: #2e2e2e;
+      --text-white: #f4f4f0;
+      --text-muted: #8e8e93;
+      --neon-mint: #72fa7a;
+      --electric-blue: #2859ff;
+    }
+
+    @font-face {
+      font-family: Instrumen Serif; /* set name */
+      src: url(InstrumentSerif-Italic.ttf); /* url of the font */
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-charcoal);
+      color: var(--text-white);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-serif-editorial { font-family: 'Instrumen Serif', Georgia, serif; /* letter-spacing: 0.03em; */  }
+    .font-pixel-display { font-family: 'Geist Pixel', monospace; letter-spacing: -0.06em; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+
+    .welcome-ghost-text {
+      background: linear-gradient(180deg, rgba(244, 244, 240, 0.28) 0%, rgba(244, 244, 240, 0.08) 62%, rgba(30, 30, 30, 0.01) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 0.88;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-mesh-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background-color: #171717;
+    }
+    #heroMeshCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: blur(56px) saturate(0.75) opacity(0.45);
+      transform: scale(1.08);
+    }
+    .hero-grain-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.12;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(30, 30, 30, 0.15) 0%, rgba(23, 23, 23, 0.78) 58%, rgba(23, 23, 23, 0.96) 100%),
+        linear-gradient(180deg, rgba(23, 23, 23, 0.55) 0%, transparent 25%, transparent 75%, rgba(23, 23, 23, 0.9) 100%);
+    }
+
+    .topo-surface {
+      position: relative;
+      overflow: hidden;
+    }
+    .topo-surface::before {
+      content: '';
+      position: absolute;
+      inset: -35%;
+      pointer-events: none;
+      opacity: 0.14;
+      background-image: url("data:image/svg+xml,%3Csvg width='320' height='320' viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-linecap='round'%3E%3Cpath d='M-20 32 C 45 4, 98 68, 162 28 S 275 8, 340 42' stroke-width='1.1'/%3E%3Cpath d='M-20 82 C 52 40, 126 118, 188 74 S 274 48, 340 90' stroke-width='1.2'/%3E%3Cpath d='M-20 142 C 62 102, 116 174, 194 128 S 266 96, 340 146' stroke-width='1.15'/%3E%3Cpath d='M-20 198 C 36 164, 134 226, 208 180 S 288 156, 340 202' stroke-width='1.05'/%3E%3Cpath d='M-20 258 C 42 224, 118 282, 188 238 S 276 212, 340 262' stroke-width='1.1'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 320px 320px;
+      animation: topoDrift 22s linear infinite;
+      transform: translate3d(var(--topo-x, 0px), var(--topo-y, 0px), 0) rotate(var(--topo-r, 0deg));
+      transition: transform 0.25s ease-out;
+    }
+    .topo-surface-dark::before {
+      background-image: url("data:image/svg+xml,%3Csvg width='320' height='320' viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23111111' stroke-linecap='round'%3E%3Cpath d='M-20 32 C 45 4, 98 68, 162 28 S 275 8, 340 42' stroke-width='1.1'/%3E%3Cpath d='M-20 96 C 52 40, 126 118, 188 74 S 274 48, 340 90' stroke-width='1.2'/%3E%3Cpath d='M-20 164 C 62 102, 116 174, 194 128 S 266 96, 340 146' stroke-width='1.15'/%3E%3Cpath d='M-20 232 C 36 164, 134 226, 208 180 S 288 156, 340 202' stroke-width='1.05'/%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.14;
+    }
+    .topo-surface-mint::before {
+      background-image: url("data:image/svg+xml,%3Csvg width='320' height='320' viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2372FA7A' stroke-linecap='round'%3E%3Cpath d='M-20 36 C 52 8, 108 72, 172 34 S 272 10, 340 46' stroke-width='1'/%3E%3Cpath d='M-20 116 C 56 68, 120 146, 192 98 S 278 72, 340 120' stroke-width='1.05'/%3E%3Cpath d='M-20 198 C 60 158, 118 228, 196 184 S 272 152, 340 202' stroke-width='1'/%3E%3Cpath d='M-20 282 C 58 248, 124 306, 200 264 S 284 238, 340 286' stroke-width='0.95'/%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.1;
+    }
+    .topo-surface-blue::before {
+      background-image: url("data:image/svg+xml,%3Csvg width='320' height='320' viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%232859FF' stroke-linecap='round'%3E%3Cpath d='M-20 38 C 52 10, 108 74, 172 36 S 272 12, 340 48' stroke-width='1.1'/%3E%3Cpath d='M-20 120 C 56 72, 120 150, 192 102 S 278 76, 340 124' stroke-width='1.15'/%3E%3Cpath d='M-20 206 C 60 166, 118 236, 196 192 S 272 160, 340 210' stroke-width='1.05'/%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.12;
+    }
+    @keyframes topoDrift {
+      0% { background-position: 0 0; }
+      100% { background-position: -320px -160px; }
+    }
+
+    [data-parallax] {
+      will-change: transform;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-pill {
+      background-color: var(--neon-mint);
+      color: #111111;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      line-height: 1;
+      border-radius: 9999px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+      transition: background-color 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+      will-change: transform, left, top;
+      touch-action: none;
+      user-select: none;
+    }
+    .hero-pill:hover {
+      background-color: #9effa3;
+      box-shadow: 0 12px 28px rgba(114, 250, 122, 0.45);
+      z-index: 35;
+    }
+    .hero-pill.is-dragging {
+      cursor: grabbing !important;
+      z-index: 50 !important;
+      box-shadow: 0 16px 36px rgba(114, 250, 122, 0.55);
+      filter: brightness(1.08);
+    }
+    @keyframes pillMergePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.28); background-color: #2859ff; color: #f4f4f0; }
+      100% { transform: scale(1); }
+    }
+    .pill-merge-pop {
+      animation: pillMergePop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes yearSettlePop {
+      0% { transform: scale(1); color: #f4f4f0; }
+      45% { transform: scale(1.06); color: #72fa7a; text-shadow: 0 0 24px rgba(114, 250, 122, 0.55); }
+      100% { transform: scale(1); color: #f4f4f0; text-shadow: none; }
+    }
+    .year-settled {
+      animation: yearSettlePop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .image-drop-slot {
+      position: relative;
+      background-color: #181818;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 20px 20px;
+      transition: border-color 0.28s ease, background-color 0.28s ease;
+    }
+    .image-drop-slot:hover,
+    .group:hover .image-drop-slot {
+      background-color: #141414;
+      border-color: rgba(114, 250, 122, 0.65);
+    }
+
+    .slot-crosshair::before,
+    .slot-crosshair::after {
+      content: '';
+      position: absolute;
+      background: rgba(255, 255, 255, 0.2);
+      pointer-events: none;
+    }
+    .slot-crosshair::before { width: 14px; height: 1px; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .slot-crosshair::after { width: 1px; height: 14px; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+    #psToolbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 48px;
+      z-index: 30;
+      transform: translateX(-110%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    #psToolbar.is-open {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .retro-btn {
+      background: linear-gradient(180deg, #2d2d2d 0%, #1d1d1d 100%);
+      border: 1px solid #3c3c3c;
+      box-shadow: 0 3px 0 #0d0d0d, inset 0 1px 0 rgba(255,255,255,0.12);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease;
+    }
+    .retro-btn:hover { border-color: #72fa7a; }
+    .retro-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #0d0d0d, inset 0 1px 3px rgba(0,0,0,0.6);
+    }
+
+    .cv-paper-slip {
+      background: #f4f4f0;
+      color: #1a1a1a;
+      border: 1px solid rgba(255,255,255,0.65);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.45);
+      transform: translateY(-18px) rotate(-0.8deg);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .cv-paper-slip:hover,
+    .cv-paper-slip:focus-within {
+      transform: translateY(4px) rotate(0deg);
+      box-shadow: 0 0 28px rgba(114, 250, 122, 0.65), 0 0 10px rgba(40, 89, 255, 0.45), 0 12px 30px rgba(0,0,0,0.6);
+    }
+
+    #phoneStrapRig {
+      transform-origin: top center;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .cd-disc {
+      background:
+        radial-gradient(circle at center, #171717 0 16%, #72fa7a 16.5% 18%, #2a2a2a 18.5% 24%, transparent 24.5%),
+        conic-gradient(from 0deg, #1b1e24, #2859ff, #72fa7a, #e2e8f0, #1b1e24, #334155, #72fa7a, #2859ff, #1b1e24);
+      box-shadow: 0 0 28px rgba(0,0,0,0.65), inset 0 0 14px rgba(255,255,255,0.22);
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.22); }
+      50% { transform: scaleY(1); }
+    }
+    .viz-bar {
+      width: 3px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #72fa7a 0%, #2859ff 100%);
+      transform-origin: bottom center;
+      animation: eqBounce 0.72s ease-in-out infinite;
+    }
+    .viz-paused .viz-bar {
+      animation-play-state: paused !important;
+      transform: scaleY(0.18) !important;
+      opacity: 0.45;
+    }
+    @keyframes progressScan {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(300%); }
+    }
+    .cd-progress-glow {
+      animation: progressScan 2.6s ease-in-out infinite;
+    }
+    .viz-paused .cd-progress-glow {
+      animation-play-state: paused;
+      opacity: 0;
+    }
+
+    .work-slide-track {
+      display: flex;
+      width: 200%;
+      height: 100%;
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .work-slide-track.has-second-slide {
+      transform: translateX(-50%);
+    }
+
+    @keyframes modalBackdropFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes modalBackdropFadeOut { from { opacity: 1; } to { opacity: 0; } }
+    @keyframes modalPanelPopIn {
+      0% { opacity: 0; transform: translateY(28px) scale(0.94); filter: blur(4px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes modalPanelPopOut {
+      0% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+      100% { opacity: 0; transform: translateY(18px) scale(0.95); filter: blur(3px); }
+    }
+    .modal-is-opening .modal-backdrop { animation: modalBackdropFadeIn 0.28s ease-out forwards; }
+    .modal-is-opening .modal-panel { animation: modalPanelPopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .modal-is-closing .modal-backdrop { animation: modalBackdropFadeOut 0.22s ease-in forwards; }
+    .modal-is-closing .modal-panel { animation: modalPanelPopOut 0.22s ease-in forwards; }
+
+    @keyframes workCardClickPulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(0.975); box-shadow: inset 0 0 0 2px var(--neon-mint); }
+      100% { transform: scale(1); }
+    }
+    .work-card-clicked { animation: workCardClickPulse 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes floatingHeartBurst {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.55) rotate(0deg); }
+      50% { opacity: 1; transform: translate(calc(-50% + var(--drift-x, 12px)), -95px) scale(1.15) rotate(var(--rot-deg, 10deg)); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--drift-x2, -8px)), -175px) scale(0.85) rotate(var(--rot-deg2, -12deg)); }
+    }
+    .floating-heart-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9997;
+      animation: floatingHeartBurst 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes clickRippleWave {
+      0% { width: 8px; height: 8px; opacity: 0.9; }
+      100% { width: 96px; height: 96px; opacity: 0; }
+    }
+    .click-ripple-circle {
+      position: fixed;
+      border-radius: 9999px;
+      border: 1.5px solid var(--neon-mint);
+      background: rgba(114, 250, 122, 0.14);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9998;
+      animation: clickRippleWave 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes logoMarqueeFlow {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .logo-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: logoMarqueeFlow 28s linear infinite;
+      will-change: transform;
+    }
+    .logo-marquee-wrapper:hover .logo-marquee-track,
+    .logo-marquee-wrapper.is-paused .logo-marquee-track {
+      animation-play-state: paused;
+    }
+
+    .writing-vertical-90 {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    #contact, #contact * {
+      border-radius: 0 !important;
+    }
+
+    .comms-scanlines {
+      background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px);
+    }
+    @keyframes commsGlitchShift {
+      0%, 92%, 100% { transform: translate3d(0, 0, 0); filter: none; }
+      93% { transform: translate3d(-4px, 1px, 0); filter: drop-shadow(3px 0 0 rgba(114,250,122,0.65)) drop-shadow(-3px 0 0 rgba(40,89,255,0.75)); }
+      95% { transform: translate3d(4px, -1px, 0); filter: drop-shadow(-3px 0 0 rgba(114,250,122,0.65)) drop-shadow(3px 0 0 rgba(40,89,255,0.75)); }
+      97% { transform: translate3d(-2px, 0, 0); }
+    }
+    .comms-glitch-active { animation: commsGlitchShift 4.8s infinite; }
+
+    @keyframes chatBubbleOwnerIn {
+      0% { opacity: 0; transform: translateX(-14px) translateY(10px) scale(0.94); filter: blur(2px); }
+      100% { opacity: 1; transform: translateX(0) translateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes chatBubbleUserIn {
+      0% { opacity: 0; transform: translateX(14px) translateY(10px) scale(0.94); filter: blur(2px); }
+      100% { opacity: 1; transform: translateX(0) translateY(0) scale(1); filter: blur(0); }
+    }
+    .chat-bubble-owner { animation: chatBubbleOwnerIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .chat-bubble-user { animation: chatBubbleUserIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes vnLineRefresh {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .vn-line-refresh { animation: vnLineRefresh 0.28s ease-out forwards; }
+
+    @keyframes vnChoiceSelectPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(0.92); background-color: var(--neon-mint); color: #111; }
+      100% { transform: scale(1); }
+    }
+    .vn-choice-active {
+      border-color: var(--neon-mint) !important;
+      background-color: rgba(114, 250, 122, 0.14) !important;
+      color: var(--neon-mint) !important;
+      box-shadow: 0 0 12px rgba(114, 250, 122, 0.25);
+    }
+    .vn-choice-pop { animation: vnChoiceSelectPop 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    #vnPlusBtn {
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+    #vnPlusBtn.is-open {
+      transform: rotate(45deg);
+      border-color: var(--neon-mint);
+      color: #111111;
+      background-color: var(--neon-mint);
+    }
+    @keyframes vnPlusMenuIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.92); transform-origin: bottom left; }
+      100% { opacity: 1; transform: translateY(0) scale(1); transform-origin: bottom left; }
+    }
+    #vnPlusMenu.is-showing {
+      display: block !important;
+      animation: vnPlusMenuIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes sendBtnPulse {
+      0% { transform: scale(1); }
+      35% { transform: scale(0.93); filter: brightness(1.25); }
+      70% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    .send-btn-fired { animation: sendBtnPulse 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .desktop-attached-rail { display: none; }
+    .mobile-bottom-rail { display: flex; }
+    @media (min-width: 900px) {
+      .desktop-attached-rail { display: flex; }
+      .mobile-bottom-rail { display: none; }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .custom-cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate3d(-100px, -100px, 0);
+        transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1), height 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+      }
+    }
+
+    #loadingOverlay {
+      display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background-color: #141414;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #loadingOverlay.is-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes workCardSwapIn {
+      0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .work-card-enter {
+      opacity: 0;
+      animation: workCardSwapIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#1E1E1E] text-[#F4F4F0] antialiased selection:bg-[#72FA7A] selection:text-[#111111] pr-0 md:pr-14">
+
+  <!-- LOADING SCREEN -->
+  <div id="loadingOverlay" aria-label="Loading portfolio">
+    <div class="w-full grid grid-cols-2 md:grid-cols-4 border-b border-[#2E2E2E] shrink-0">
+      <div class="p-4 sm:p-6 border-r border-[#2E2E2E] flex items-center gap-2 font-mono-tech text-[10px] sm:text-xs text-[#72FA7A] uppercase tracking-widest">
+        <span class="w-2 h-2 rounded-full bg-[#72FA7A] animate-pulse"></span>
+        <span>FATHANISTY // 2026</span>
+      </div>
+      <div class="hidden md:flex p-6 border-r border-[#2E2E2E] items-center font-mono-tech text-[10px] text-[#8E8E93] uppercase tracking-[0.2em]">
+        GRID // 04x03
+      </div>
+      <div class="hidden md:flex p-6 border-r border-[#2E2E2E] items-center justify-end font-mono-tech text-[10px] text-[#8E8E93] uppercase tracking-[0.2em]">
+        GMT+7 // SYSTEM
+      </div>
+      <div class="p-4 sm:p-6 flex items-center justify-end font-mono-tech text-[10px] sm:text-xs text-[#8E8E93] uppercase tracking-widest">
+        INITIALIZING
+      </div>
+    </div>
+
+    <div class="w-full flex-1 grid grid-cols-2 md:grid-cols-4">
+      <div class="col-span-2 md:col-span-3 md:border-r border-[#2E2E2E] p-6 sm:p-10 lg:p-14 flex flex-col justify-end">
+        <h1 class="font-pixel-display text-[13vw] sm:text-[10vw] lg:text-[7.5vw] leading-[0.88] text-[#F4F4F0] tracking-tight select-none">
+          NOW<br />LOADING...
+        </h1>
+      </div>
+      <div class="col-span-2 md:col-span-1 border-t md:border-t-0 border-[#2E2E2E] p-6 sm:p-10 lg:p-14 flex flex-col justify-between items-end text-right">
+        <span class="hidden md:block font-mono-tech text-[10px] text-white/35 uppercase tracking-widest">
+          STATUS // OPTIMIZING
+        </span>
+        <div class="mt-auto">
+          <div class="font-mono-tech text-[10px] text-[#8E8E93] uppercase tracking-widest mb-1">PROGRESS</div>
+          <div id="loadingPercent" class="font-mono-tech text-5xl sm:text-6xl lg:text-7xl font-bold text-[#72FA7A] leading-none">00%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative w-full h-8 sm:h-10 bg-[#1A1A1A] border-t border-[#2E2E2E] overflow-hidden shrink-0">
+      <div id="loadingMeterFill" class="h-full bg-[#2859FF]/55 border-r-2 border-[#72FA7A] transition-[width] duration-75" style="width: 0%;"></div>
+      <div class="absolute inset-0 grid grid-cols-4 pointer-events-none">
+        <div class="border-r border-[#2E2E2E] flex justify-evenly"><span class="w-[1px] h-full bg-white/10"></span><span class="w-[1px] h-full bg-white/10"></span></div>
+        <div class="border-r border-[#2E2E2E] flex justify-evenly"><span class="w-[1px] h-full bg-white/10"></span><span class="w-[1px] h-full bg-white/10"></span></div>
+        <div class="border-r border-[#2E2E2E] flex justify-evenly"><span class="w-[1px] h-full bg-white/10"></span><span class="w-[1px] h-full bg-white/10"></span></div>
+        <div class="flex justify-evenly"><span class="w-[1px] h-full bg-white/10"></span><span class="w-[1px] h-full bg-white/10"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Magnetic Cursor Follower -->
+  <div id="cursorFollower" aria-hidden="true" class="custom-cursor-ring hidden lg:flex items-center justify-center w-6 h-6 rounded-full border border-[#72FA7A]/70 bg-[#72FA7A]/5">
+    <span id="cursorLabel" class="opacity-0 font-mono-tech text-[9px] font-bold tracking-wider uppercase text-[#111111] whitespace-nowrap transition-opacity duration-200">VIEW</span>
+  </div>
+
+  <!-- Global Status Toast -->
+  <div id="statusToast" role="status" aria-live="polite" class="fixed top-5 left-1/2 -translate-x-1/2 -translate-y-12 opacity-0 pointer-events-none z-50 transition-all duration-300 flex items-center gap-2.5 bg-[#72FA7A] text-[#111111] px-4 py-2 rounded-full font-mono-tech text-xs font-semibold shadow-2xl">
+    <span class="w-2 h-2 rounded-full bg-[#111111]"></span>
+    <span id="statusToastText">UPDATED!</span>
+  </div>
+
+  <!-- ATTACHED VERTICAL SIDEBAR NAVBAR -->
+  <aside aria-label="Vertical Navigation & Scroll Progress" class="desktop-attached-rail fixed top-0 right-0 bottom-0 w-14 bg-[#171717] border-l border-[#2E2E2E] z-40 select-none flex-row">
+    <nav class="flex-1 flex flex-col items-center justify-between py-5 border-r border-[#2E2E2E]">
+      <div class="flex flex-col items-center gap-6">
+        <a href="#hero" data-nav-target="hero" data-cursor="01" class="side-nav-link flex items-center gap-1.5 py-1.5 px-1 transition-colors"><span class="writing-vertical-90 font-mono-tech text-[10px] tracking-[0.22em] uppercase text-[#8E8E93] hover:text-[#72FA7A]">01 HOME</span></a>
+        <a href="#profile" data-nav-target="profile" data-cursor="02" class="side-nav-link flex items-center gap-1.5 py-1.5 px-1 transition-colors"><span class="writing-vertical-90 font-mono-tech text-[10px] tracking-[0.22em] uppercase text-[#8E8E93] hover:text-[#72FA7A]">02 PROFILE</span></a>
+        <a href="#works" data-nav-target="works" data-cursor="03" class="side-nav-link flex items-center gap-1.5 py-1.5 px-1 transition-colors"><span class="writing-vertical-90 font-mono-tech text-[10px] tracking-[0.22em] uppercase text-[#8E8E93] hover:text-[#72FA7A]">03 WORKS</span></a>
+        <a href="#contact" data-nav-target="contact" data-cursor="04" class="side-nav-link flex items-center gap-1.5 py-1.5 px-1 transition-colors"><span class="writing-vertical-90 font-mono-tech text-[10px] tracking-[0.22em] uppercase text-[#8E8E93] hover:text-[#72FA7A]">04 CONTACT</span></a>
+      </div>
+      <div id="activePageBadge" class="writing-vertical-90 font-mono-tech text-[10px] font-bold tracking-widest text-[#72FA7A]">01/04</div>
+    </nav>
+    <div id="architecturalRuler" title="Click or drag along ruler to scrub scroll depth" class="relative w-6 h-full cursor-ns-resize overflow-hidden bg-[#141414]">
+      <div id="verticalProgressBar" class="absolute top-0 left-0 right-0 bg-[#2859FF]/35 pointer-events-none" style="height: 0%;"></div>
+      <div id="rulerTicksLayer" class="relative w-full h-full pointer-events-none"></div>
+      <div id="rulerNeedle" style="top: 0%;" class="pointer-events-none absolute left-0 right-0 -translate-y-1/2 flex items-center z-10">
+        <span class="w-full h-[2px] bg-[#72FA7A] shadow-[0_0_8px_#72FA7A]"></span>
+        <span id="rulerReadout" class="absolute right-0.5 -top-3.5 px-0.5 bg-[#72FA7A] text-[#111111] font-mono-tech text-[7px] font-bold leading-tight">00</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Mobile Navigation" class="mobile-bottom-rail fixed bottom-3 left-1/2 -translate-x-1/2 z-40 items-center gap-1 bg-[#171717]/95 backdrop-blur-md border border-[#2E2E2E] rounded-full px-2 py-1.5 shadow-2xl max-w-[94vw]">
+    <a href="#hero" data-nav-target="hero" class="mobile-nav-link px-2.5 py-1.5 rounded-full font-mono-tech text-[10px] uppercase tracking-wider text-[#8E8E93] whitespace-nowrap">01 HOME</a>
+    <a href="#profile" data-nav-target="profile" class="mobile-nav-link px-2.5 py-1.5 rounded-full font-mono-tech text-[10px] uppercase tracking-wider text-[#8E8E93] whitespace-nowrap">02 PROFILE</a>
+    <a href="#works" data-nav-target="works" class="mobile-nav-link px-2.5 py-1.5 rounded-full font-mono-tech text-[10px] uppercase tracking-wider text-[#8E8E93] whitespace-nowrap">03 WORKS</a>
+    <a href="#contact" data-nav-target="contact" class="mobile-nav-link px-2.5 py-1.5 rounded-full font-mono-tech text-[10px] uppercase tracking-wider text-[#8E8E93] whitespace-nowrap">04 CONTACT</a>
+  </nav>
+
+  <!-- SECTION 01 — HERO -->
+  <section id="hero" data-section="hero" class="relative w-full min-h-screen bg-[#171717] px-3 sm:px-6 lg:px-14 py-4 sm:py-8 flex flex-col justify-center overflow-hidden select-none">
+    <div id="heroMeshBg" class="hero-mesh-bg" aria-hidden="true">
+      <canvas id="heroMeshCanvas"></canvas>
+      <div class="hero-grain-overlay"></div>
+      <div class="hero-vignette"></div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-[1440px] mx-auto min-h-[calc(100vh-2rem)] sm:min-h-[calc(100vh-4rem)] border border-[#2E2E2E]/90 grid grid-cols-2 md:grid-cols-4 grid-rows-[auto_1fr_auto_auto] bg-[#1E1E1E]/25 backdrop-blur-[2px]">
+      <div class="col-span-1 border-r border-b border-[#2E2E2E]/90 p-0 flex items-start justify-start relative">
+        <a href="#profile" data-slot="hero-avatar" data-cursor="PROFILE" data-parallax="8" class="image-drop-slot slot-crosshair w-16 h-16 sm:w-28 sm:h-28 md:w-32 md:h-32 border-r border-b border-dashed border-white/25 p-1.5 sm:p-2 flex flex-col justify-between group cursor-pointer shrink-0">
+          <span class="font-mono-tech text-[7px] sm:text-[9px] tracking-wider text-white/45 uppercase">HOST-AVATAR</span>
+          <span class="font-mono-tech text-[7px] sm:text-[9px] tracking-wider text-white/40 uppercase self-end group-hover:text-[#72FA7A]">1:1</span>
+        </a>
+        <div class="p-2 sm:p-3 flex flex-col items-start gap-1.5 sm:gap-2">
+          <span class="topo-surface topo-surface-mint inline-flex items-center gap-1.5 px-1.5 sm:px-2 py-0.5 bg-[#252525]/90 border border-[#72FA7A]/60 text-[#72FA7A] font-mono-tech text-[9px] sm:text-[10px] font-bold tracking-widest uppercase">
+            <span class="relative z-10 w-1.5 h-1.5 rounded-full bg-[#72FA7A] animate-pulse"></span><span class="relative z-10">BETA</span>
+          </span>
+          <div id="nightOwlNotice" class="hidden relative bg-[#252525]/90 border border-[#2859FF] px-2 py-1 sm:px-2.5 sm:py-1.5 text-[9px] sm:text-[11px] leading-snug text-[#F4F4F0] shadow-lg max-w-[140px] sm:max-w-[175px]">
+            <span class="block font-mono-tech text-[8px] sm:text-[9px] uppercase tracking-wider text-[#72FA7A] mb-0.5">NIGHT MODE // GMT+7</span>
+            <span>&ldquo;FYI, I'm more active at night~&rdquo;</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hidden md:flex col-span-1 border-r border-b border-[#2E2E2E]/90 p-4 items-start justify-between">
+        <span class="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-white/40">GRID // 04x04</span>
+      </div>
+
+      <div class="hidden md:flex col-span-1 border-r border-b border-[#2E2E2E]/90 p-4 flex-col items-end justify-start text-right gap-1">
+        <span class="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-white/50">TIME ZONE // GMT+7</span>
+        <span id="liveGmt7Clock" class="font-mono-tech text-[11px] tracking-wider uppercase text-[#72FA7A]">12:00:00 PM</span>
+      </div>
+
+      <div class="col-span-1 border-b border-[#2E2E2E]/90 p-2.5 sm:p-4 flex flex-col items-end justify-between text-right">
+        <a href="#contact" data-cursor="CONTACT" class="font-mono-tech text-[11px] sm:text-base md:text-lg tracking-[0.04em] text-[#C8C8CE] hover:text-[#72FA7A] transition-colors">@FATHANISTY</a>
+        <a href="#contact" data-cursor="CHAT" class="mt-3 sm:mt-6 text-[10px] sm:text-xs md:text-[13px] leading-snug text-[#C8C8CE] hover:text-[#72FA7A] transition-colors max-w-[215px]">Let's work together, just two of us? (,,&gt;﹏&lt;,,)👉👈</a>
+      </div>
+
+      <div class="col-span-1 border-r border-b border-[#2E2E2E]/80 min-h-[8vh] sm:min-h-[16vh]"></div>
+      <div class="hidden md:block col-span-1 border-r border-b border-[#2E2E2E]/80"></div>
+      <div class="hidden md:block col-span-1 border-r border-b border-[#2E2E2E]/80"></div>
+      <div class="col-span-1 border-b border-[#2E2E2E]/80"></div>
+
+      <div class="col-span-1 border-r border-b border-[#2E2E2E]/90 px-3 sm:px-5 py-3 flex flex-col justify-center leading-tight">
+        <span class="text-sm sm:text-base font-bold tracking-tight text-[#F4F4F0]">THAN</span>
+        <span class="text-xs sm:text-sm font-normal text-[#C8C8CE]">Alara</span>
+      </div>
+      <div class="hidden md:flex col-span-1 border-r border-b border-[#2E2E2E]/90 px-4 py-3 items-center justify-between">
+        <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#252525]/90 border border-rose-500/40 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-rose-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>UNAVAILABLE
+        </span>
+      </div>
+      <div class="col-span-1 md:border-r border-b border-[#2E2E2E]/90 px-2.5 sm:px-5 py-3 flex flex-wrap items-center justify-end gap-2">
+        <a href="mailto:alarathan@gmail.com?subject=Project%20Collaboration%20with%20%40THAN4LARA" data-cursor="MAIL" class="italic underline underline-offset-4 decoration-white/60 hover:decoration-[#72FA7A] text-[11px] sm:text-sm md:text-[15px] text-[#F4F4F0] hover:text-[#72FA7A] transition-colors cursor-pointer text-right break-all sm:break-normal">alarathan@gmail.com</a>
+      </div>
+      <div class="col-span-2 md:col-span-1 border-b border-[#2E2E2E]/90 flex items-stretch">
+        <a href="#works" data-cursor="WORKS" class="w-full min-h-[44px] inline-flex items-stretch overflow-hidden group">
+          <span class="w-3 bg-[#72FA7A] shrink-0 transition-all duration-300 group-hover:w-5"></span>
+          <span class="topo-surface flex-1 bg-[#2859FF] group-hover:bg-[#1f4ce6] transition-colors px-4 py-2.5 flex flex-row md:flex-col justify-between md:justify-center items-center md:items-end text-right leading-[1.12] text-xs sm:text-[13px] font-semibold text-[#F4F4F0]">
+            <span class="relative z-10">Graphic</span><span class="relative z-10 md:mt-0.5">Designer</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="col-span-2 md:col-span-3 md:border-r border-[#2E2E2E]/90 px-3 sm:px-5 pt-4 sm:pt-6 pb-4 sm:pb-6 flex flex-col justify-end overflow-visible">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="font-mono-tech text-[9px] sm:text-[10px] tracking-wider text-white/45 uppercase">Drag &amp; collide pills to merge</span>
+          <button id="resetPillsBtn" type="button" class="font-mono-tech text-[9px] sm:text-[10px] uppercase text-[#72FA7A]/80 hover:text-[#72FA7A] cursor-pointer shrink-0">[RESET PILLS]</button>
+        </div>
+        <div aria-hidden="true" data-parallax="-6" class="welcome-ghost-text font-medium text-[11vw] sm:text-[10.4vw] lg:text-[9.2vw] whitespace-nowrap pointer-events-none select-none -mb-[3.9vw] sm:-mb-[3.6vw] lg:-mb-[3.2vw]">
+          Welcome to
+        </div>
+        <div id="portfolioWordmark" data-parallax="12" class="relative inline-flex items-baseline leading-none text-[#F4F4F0] select-none w-fit">
+          <span class="font-serif-editorial italic text-[19.5vw] sm:text-[17vw] lg:text-[13.2vw] leading-[0.8] pr-[0.02em]">my P</span>
+          <span class="font-pixel-display text-[15vw] sm:text-[13vw] lg:text-[10vw] leading-[0.8] tracking-[-0.08em]">ort</span>
+          <span class="font-serif-editorial italic text-[19.5vw] sm:text-[17vw] lg:text-[13.2vw] leading-[0.8] px-[0.02em]">f</span>
+          <span class="font-pixel-display text-[15vw] sm:text-[13vw] lg:text-[10vw] leading-[0.8] tracking-[-0.08em]">olio</span>
+          <div id="heroPillsLayer" class="absolute inset-0 pointer-events-none"></div>
+        </div>
+      </div>
+
+      <div aria-label="Year 2026" class="col-span-2 md:col-span-1 border-t md:border-t-0 border-[#2E2E2E]/90 px-3 sm:px-5 py-3.5 sm:py-6 flex flex-row md:flex-col items-end justify-between md:justify-end font-serif-editorial italic text-[#F4F4F0] leading-[0.78] select-none">
+        <div class="md:hidden flex flex-col gap-1.5 not-italic">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#252525]/90 border border-rose-500/40 font-mono-tech text-[9px] uppercase text-rose-300 w-fit">
+            <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>UNAVAILABLE
+          </span>
+          <span id="liveGmt7ClockMobile" class="font-mono-tech text-[10px] text-[#72FA7A]">GMT+7 • 12:00:00</span>
+        </div>
+        <div id="heroYearWrap" data-parallax="-10" class="text-right cursor-pointer" title="Click to replay year countdown">
+          <div id="heroYearTop" class="text-[10vw] sm:text-[8vw] lg:text-[4.6vw] -ml-5 sm:-ml-8 transition-colors duration-300">20</div>
+          <div id="heroYearBottom" class="text-[13vw] sm:text-[10vw] lg:text-[6.2vw] pl-2 sm:pl-4 transition-colors duration-300">20</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 02 — PROFILE -->
+  <section id="profile" data-section="profile" class="relative w-full bg-[#1E1E1E] border-t border-[#2E2E2E] px-3 sm:px-6 lg:px-14 py-10 sm:py-16">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-3 pb-5 sm:pb-6 border-b border-[#2E2E2E]">
+        <div>
+          <div class="inline-flex items-center gap-2 mb-1.5 sm:mb-2">
+            <span class="w-2.5 h-2.5 bg-[#72FA7A]"></span>
+            <span class="font-mono-tech text-[10px] sm:text-xs tracking-[0.2em] uppercase text-[#8E8E93]">02 // WHO IS THIS?</span>
+          </div>
+          <h2 class="leading-none">
+            <span class="font-serif-editorial italic text-3xl sm:text-6xl text-[#F4F4F0] pr-2">About</span>
+            <span class="font-pixel-display text-xl sm:text-4xl text-[#F4F4F0]">Me</span>
+          </h2>
+        </div>
+        <span class="font-mono-tech text-[10px] sm:text-xs tracking-[0.18em] uppercase text-[#8E8E93]">THAN ALARA</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 border-x border-b border-[#2E2E2E] items-stretch">
+        <div class="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[#2E2E2E] p-4 sm:p-6 flex flex-col justify-between bg-[#1A1A1A] relative">
+          <div class="relative z-10">
+            <div id="portraitSpeechBubble" class="relative bg-[#252525]/95 border border-[#72FA7A]/70 px-3 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm text-[#F4F4F0] shadow-lg mb-3">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono-tech text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#72FA7A]">HOST // REACTION</span>
+                <div class="flex items-center gap-2">
+                  <span id="portraitStageTag" class="font-mono-tech text-[9px] sm:text-[10px] text-[#8E8E93]">STAGE 01 / 03</span>
+                  <button id="resetPokeBtn" type="button" data-cursor="RESET" class="px-1.5 py-0.5 bg-[#171717] border border-[#2E2E2E] hover:border-[#72FA7A] font-mono-tech text-[9px] uppercase text-[#F4F4F0] hover:text-[#72FA7A] cursor-pointer transition-colors">RESET (0)</button>
+                </div>
+              </div>
+              <p id="portraitSpeechText" class="leading-snug">H-hey! Welcome to my dossier~ Feel free to look around! (´• ω •`)</p>
+            </div>
+
+            <div class="bg-[#222222] border-2 border-[#363636] p-2 sm:p-2.5 shadow-2xl relative z-10" data-parallax="5">
+              <div class="flex items-center justify-between mb-2 px-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                  <span class="font-mono-tech text-[8px] sm:text-[9px] tracking-widest text-white/60 uppercase">DAC-07 // PORTRAIT UNIT</span>
+                </div>
+                <button id="togglePsToolbarBtn" type="button" data-cursor="FX" aria-expanded="false" class="group inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#171717] border border-[#72FA7A]/70 hover:bg-[#72FA7A] hover:text-[#111111] font-mono-tech text-[9px] font-bold uppercase tracking-wider text-[#72FA7A] transition-all cursor-pointer">
+                  <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#72FA7A] group-hover:bg-[#111111]"></span>
+                </button>
+              </div>
+
+              <div class="relative w-full aspect-[4/4.2] overflow-hidden">
+                <div id="psToolbar" class="bg-[#171717]/92 backdrop-blur-md border-r border-[#72FA7A]/40 py-2.5 flex flex-col items-center gap-1.5 shadow-2xl">
+                  <button type="button" data-ps-tool="move" title="Move Tool (V)" class="ps-tool-btn w-8 h-8 rounded flex items-center justify-center border border-transparent hover:border-white/30 text-white/70 text-xs cursor-pointer">↖</button>
+                  <button type="button" data-ps-tool="bucket" title="Color Bucket (G) — Click portrait to splash paint!" class="ps-tool-btn w-8 h-8 rounded flex items-center justify-center border border-transparent hover:border-[#72FA7A] text-[#72FA7A] text-xs cursor-pointer">🪣</button>
+                  <button type="button" data-ps-tool="eyedropper" title="Eyedropper (I)" class="ps-tool-btn w-8 h-8 rounded flex items-center justify-center border border-transparent hover:border-white/30 text-white/70 text-xs cursor-pointer">💉</button>
+                  <button type="button" data-ps-tool="brush" title="Brush (B)" class="ps-tool-btn w-8 h-8 rounded flex items-center justify-center border border-transparent hover:border-white/30 text-white/70 text-xs cursor-pointer">🖌</button>
+                  <div class="w-6 h-[1px] bg-white/15 my-0.5"></div>
+                  <button id="psUndoBtn" type="button" title="Undo (Ctrl+Z)" class="w-8 h-8 rounded flex items-center justify-center border border-transparent hover:border-[#72FA7A] text-white/80 hover:text-[#72FA7A] text-xs cursor-pointer">↶</button>
+                  <button id="psRedoBtn" type="button" title="Redo (Ctrl+Y)" class="w-8 h-8 rounded flex items-center justify-center border border-transparent hover:border-[#72FA7A] text-white/80 hover:text-[#72FA7A] text-xs cursor-pointer">↷</button>
+                </div>
+
+                <div id="interactivePortraitCard" role="button" tabindex="0" data-cursor="POKE!" class="relative w-full h-full select-none cursor-pointer active:scale-[0.99] transition-transform">
+                  <div class="absolute top-2.5 right-2.5 z-20 flex items-center gap-1.5 px-2 py-0.5 bg-[#171717]/95 border border-[#72FA7A] font-mono-tech text-[10px] font-bold text-[#72FA7A]">
+                    <span>&hearts;</span><span id="portraitClickCounter">00</span>
+                  </div>
+
+                  <div id="portraitStage1" data-slot="profile-portrait-stage-1" class="image-drop-slot slot-crosshair relative w-full h-full border border-dashed border-white/25 p-3 flex flex-col justify-between">
+                    <div class="font-mono-tech text-[9px] tracking-widest text-white/45 uppercase">STAGE-01 // DEFAULT</div>
+                    <div class="text-center px-2">
+                      <p class="font-mono-tech text-[10px] sm:text-[11px] uppercase text-white/65">[ Portrait Placeholder — Stage 1 ]</p>
+                      <p class="text-[10px] text-white/40 mt-0.5">Click to poke &bull; or use Color Bucket</p>
+                    </div>
+                    <div class="flex justify-between font-mono-tech text-[9px] text-white/40 uppercase"><span>NEXT: 05</span><span>@FATHANISTY</span></div>
+                  </div>
+
+                  <div id="portraitStage2" data-slot="profile-portrait-stage-2" class="hidden image-drop-slot slot-crosshair relative w-full h-full border border-dashed border-[#2859FF] bg-[#161B2E] p-3 flex flex-col justify-between">
+                    <div class="font-mono-tech text-[9px] tracking-widest text-[#72FA7A] uppercase">STAGE-02 // FLUSTERED</div>
+                    <div class="text-center px-2">
+                      <p class="font-mono-tech text-[10px] sm:text-[11px] uppercase text-[#72FA7A]">[ Portrait Placeholder — Stage 2 ]</p>
+                      <p class="text-[10px] text-white/55 mt-0.5">Unlocked at 5 clicks!</p>
+                    </div>
+                    <div class="flex justify-between font-mono-tech text-[9px] text-white/50 uppercase"><span>NEXT: 50</span><span>STAGE 02</span></div>
+                  </div>
+
+                  <div id="portraitStage3" data-slot="profile-portrait-stage-3" class="hidden image-drop-slot slot-crosshair relative w-full h-full border border-dashed border-rose-400 bg-[#26161C] p-3 flex flex-col justify-between">
+                    <div class="font-mono-tech text-[9px] tracking-widest text-rose-300 uppercase">STAGE-03 // OVERLOADED</div>
+                    <div class="text-center px-2">
+                      <p class="font-mono-tech text-[10px] sm:text-[11px] uppercase text-rose-300">[ Portrait Placeholder — Stage 3 ]</p>
+                      <p class="text-[10px] text-white/55 mt-0.5">Unlocked at 50 clicks!</p>
+                    </div>
+                    <div class="flex justify-between font-mono-tech text-[9px] text-rose-300/75 uppercase"><span>MAX LEVEL</span><span>STAGE 03</span></div>
+                  </div>
+
+                  <div id="portraitStagePaint" data-slot="profile-portrait-paint" class="hidden image-drop-slot slot-crosshair relative w-full h-full border border-dashed border-[#72FA7A] bg-[#14261c] p-3 flex flex-col justify-between">
+                    <div class="font-mono-tech text-[9px] tracking-widest text-[#72FA7A] uppercase">STATE // PAINT SPLASHED</div>
+                    <div class="text-center px-2">
+                      <p class="font-mono-tech text-[10px] sm:text-[11px] uppercase text-[#72FA7A]">[ Paint-Splashed Placeholder ]</p>
+                      <p class="text-[10px] text-white/60 mt-0.5">Use Undo (↶) / Redo (↷) in DECK.FX</p>
+                    </div>
+                    <div class="flex justify-between font-mono-tech text-[9px] text-[#72FA7A]/70 uppercase"><span>COLOR BUCKET</span><span>REVERTABLE</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-2.5 pt-2 border-t border-[#363636] flex items-center justify-between gap-1">
+                <div class="flex items-center gap-1 flex-wrap">
+                  <button type="button" class="retro-btn px-2 py-1 font-mono-tech text-[9px] text-[#72FA7A] cursor-pointer">▶ PLAY</button>
+                  <button type="button" class="retro-btn px-2 py-1 font-mono-tech text-[9px] text-white/75 cursor-pointer">■ STOP</button>
+                  <button type="button" class="retro-btn px-2 py-1 font-mono-tech text-[9px] text-rose-400 cursor-pointer">● REC</button>
+                  <button type="button" class="retro-btn px-2 py-1 font-mono-tech text-[9px] text-white/75 cursor-pointer">EQ</button>
+                </div>
+                <span class="font-mono-tech text-[8px] text-white/40 uppercase shrink-0">VOL 88%</span>
+              </div>
+
+              <div id="phoneStrapContainer" class="hidden sm:flex absolute -bottom-16 -right-1 z-30 flex-col items-center pointer-events-auto cursor-grab" title="Move cursor across charm to swing it!">
+                <div id="phoneStrapRig" class="flex flex-col items-center">
+                  <span class="w-1 h-5 bg-[#72FA7A]"></span>
+                  <div data-slot="phone-strap-charm" class="image-drop-slot w-11 h-11 rounded-md border border-dashed border-[#72FA7A]/80 bg-[#171717] flex items-center justify-center shadow-xl">
+                    <span class="font-mono-tech text-[7px] text-white/55 text-center leading-tight">STRAP<br/>SLOT</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative z-0 mx-1 sm:mx-3 pt-1">
+            <div class="cv-paper-slip p-3.5 rounded-sm">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="font-mono-tech text-[10px] font-bold tracking-widest uppercase text-[#2859FF]">// TUCKED DOCUMENT</span>
+                <span class="font-mono-tech text-[9px] uppercase text-[#555]">HOVER TO PULL</span>
+              </div>
+              <p class="font-serif-editorial italic text-lg leading-none text-[#111] mb-2">Curriculum Vitae — 2026</p>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button id="openCvCreativeBtn" type="button" class="px-3 py-1 bg-[#111] text-[#72FA7A] hover:bg-[#2859FF] hover:text-white font-mono-tech text-[10px] font-bold uppercase cursor-pointer transition-colors">Creative CV &rarr;</button>
+                <button id="openCvStandardBtn" type="button" class="px-3 py-1 border border-[#111] text-[#111] hover:bg-[#111] hover:text-white font-mono-tech text-[10px] font-bold uppercase cursor-pointer transition-colors">Standard CV &rarr;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col justify-start bg-[#1E1E1E] divide-y divide-[#2E2E2E]">
+          <div class="p-5 sm:p-6 space-y-2.5">
+            <div class="relative z-10 space-y-2.5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2859FF]/30 border border-[#2859FF]/60 font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-wider text-[#F4F4F0]">
+                <span class="relative z-10 w-1.5 h-1.5 rounded-full bg-[#72FA7A]"></span>
+                <span class="relative z-10">Graphic Designer &amp; Visual Branding Specialist</span>
+              </div>
+              <h3 class="text-xl sm:text-3xl font-medium tracking-tight leading-[1.18] text-[#F4F4F0]">
+                Merging strict <span class="font-serif-editorial italic text-2xl sm:text-4xl text-[#72FA7A]">Swiss grid precision</span> with experimental typography and tactile digital interfaces.
+              </h3>
+              <p class="text-xs sm:text-sm text-[#8E8E93] leading-relaxed">
+                I&apos;m Than, also known as <strong class="text-[#F4F4F0] font-semibold">fathanisty</strong>, a multidisciplinary graphic designer focused on brand identity systems, expressive custom lettering, editorial layouts, and interactive UI/UX design for creative studios and cultural projects.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 divide-x divide-[#2E2E2E]">
+            <div class="p-3.5 sm:p-5 hover:bg-[#252525] transition-colors">
+              <div class="font-serif-editorial italic text-2xl sm:text-4xl text-[#72FA7A] leading-none">6+</div>
+              <div class="mt-1 font-mono-tech text-[9px] sm:text-xs uppercase tracking-wider text-[#F4F4F0]">Years Exp</div>
+              <div class="text-[9px] sm:text-[10px] text-[#8E8E93]">as a Freelance &amp; Graphic Designer</div>
+            </div>
+            <div class="p-3.5 sm:p-5 hover:bg-[#252525] transition-colors">
+              <div class="font-serif-editorial italic text-2xl sm:text-4xl text-[#F4F4F0] leading-none">28+</div>
+              <div class="mt-1 font-mono-tech text-[9px] sm:text-xs uppercase tracking-wider text-[#F4F4F0]">Clients</div>
+              <div class="text-[9px] sm:text-[10px] text-[#8E8E93]">Individuals &amp; Agencies</div>
+            </div>
+            <div class="p-3.5 sm:p-5 hover:bg-[#252525] transition-colors">
+              <div class="font-serif-editorial italic text-2xl sm:text-4xl text-[#2859FF] leading-none">45+</div>
+              <div class="mt-1 font-mono-tech text-[9px] sm:text-xs uppercase tracking-wider text-[#F4F4F0]">Delivered</div>
+              <div class="text-[9px] sm:text-[10px] text-[#8E8E93]">We Promise, We Deliver!</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 bg-[#1A1A1A]">
+            <div class="p-4 sm:p-5 border-b sm:border-b-0 sm:border-r border-[#2E2E2E] space-y-2">
+              <div class="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#72FA7A]">EDUCATION</div>
+              <div class="p-2.5 bg-[#252525] border border-[#2E2E2E] flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-xs font-semibold text-[#F4F4F0]">Graphic Design</div>
+                  <div class="font-mono-tech text-[10px] text-[#8E8E93]">Degree / Major — Universitas Negeri Surabaya</div>
+                </div>
+                <span class="font-mono-tech text-[9px] text-[#72FA7A] shrink-0">2026–NOW</span>
+              </div>
+              <div class="p-2.5 bg-[#252525] border border-[#2E2E2E] flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-xs font-semibold text-[#F4F4F0]">Visual Communication Design</div>
+                  <div class="font-mono-tech text-[10px] text-[#8E8E93]">High School — Vocational High School</div>
+                </div>
+                <span class="font-mono-tech text-[9px] text-[#8E8E93] shrink-0">2023–2026</span>
+              </div>
+            </div>
+            <div class="p-4 sm:p-5 flex flex-col justify-between gap-3">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <div class="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#8E8E93] mb-1">LANGUAGES</div>
+                  <div class="text-xs font-medium text-[#F4F4F0]">Indonesian (Native)</div>
+                  <div class="text-xs text-[#8E8E93]">English (Intermediate)</div>
+                </div>
+                <div>
+                  <div class="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#8E8E93] mb-1">BASED IN</div>
+                  <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#72FA7A]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#72FA7A]"></span>Indonesia
+                  </div>
+                  <div class="font-mono-tech text-[10px] text-[#8E8E93]">GMT+7</div>
+                </div>
+              </div>
+              <div>
+                <div class="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#8E8E93] mb-1.5">SOCIALS</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <a href="https://instagram.com/fathanisty" target="_blank" rel="noopener noreferrer" data-cursor="IG" class="px-2.5 py-1 bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] hover:text-[#72FA7A] font-mono-tech text-[10px] transition-colors">IG @fathanisty ↗</a>
+                  <a href="https://x.com" target="_blank" rel="noopener noreferrer" data-cursor="X" class="px-2.5 py-1 bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] hover:text-[#72FA7A] font-mono-tech text-[10px] transition-colors">X @fathanisty ↗</a>
+                  <a href="mailto:alarathan@gmail.com" data-cursor="MAIL" class="px-2.5 py-1 bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] hover:text-[#72FA7A] font-mono-tech text-[10px] transition-colors">LinkedIn ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#8E8E93]">SOFTWARE STACK</span>
+              <span class="font-mono-tech text-[10px] text-[#72FA7A]">06 PRIMARY TOOLS</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <div class="group flex items-center gap-2.5 p-2 bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] transition-all">
+                <span class="topo-surface w-7 h-7 rounded bg-[#2859FF] text-[#F4F4F0] font-mono-tech text-xs font-bold flex items-center justify-center shrink-0"><span class="relative z-10">Ai</span></span>
+                <div class="min-w-0"><div class="text-xs font-semibold truncate">Illustrator</div><div class="font-mono-tech text-[9px] text-[#8E8E93]">Vector &amp; Logo</div></div>
+              </div>
+              <div class="group flex items-center gap-2.5 p-2 bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] transition-all">
+                <span class="topo-surface topo-surface-dark w-7 h-7 rounded bg-[#72FA7A] text-[#111] font-mono-tech text-xs font-bold flex items-center justify-center shrink-0"><span class="relative z-10">Fg</span></span>
+                <div class="min-w-0"><div class="text-xs font-semibold truncate">Figma</div><div class="font-mono-tech text-[9px] text-[#8E8E93]">UI/UX Systems</div></div>
+              </div>
+              <div class="group flex items-center gap-2.5 p-2 bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] transition-all">
+                <span class="topo-surface w-7 h-7 rounded bg-[#2859FF] text-[#F4F4F0] font-mono-tech text-xs font-bold flex items-center justify-center shrink-0"><span class="relative z-10">A</span></span>
+                <div class="min-w-0"><div class="text-xs font-semibold truncate">Affinity</div><div class="font-mono-tech text-[9px] text-[#8E8E93]">Graphic Design</div></div>
+              </div>
+              <div class="group flex items-center gap-2.5 p-2 bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] transition-all">
+                <span class="topo-surface topo-surface-mint w-7 h-7 rounded bg-[#1E1E1E] border border-[#2E2E2E] text-[#F4F4F0] font-mono-tech text-xs font-bold flex items-center justify-center shrink-0"><span class="relative z-10">Id</span></span>
+                <div class="min-w-0"><div class="text-xs font-semibold truncate">InDesign</div><div class="font-mono-tech text-[9px] text-[#8E8E93]">Editorial Grid</div></div>
+              </div>
+              <div class="group flex items-center gap-2.5 p-2 bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] transition-all">
+                <span class="topo-surface topo-surface-blue w-7 h-7 rounded bg-[#1E1E1E] border border-[#2E2E2E] text-[#72FA7A] font-mono-tech text-xs font-bold flex items-center justify-center shrink-0"><span class="relative z-10">Gl</span></span>
+                <div class="min-w-0"><div class="text-xs font-semibold truncate">Glyphs 3</div><div class="font-mono-tech text-[9px] text-[#8E8E93]">Type Design</div></div>
+              </div>
+              <div class="group flex items-center gap-2.5 p-2 bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] transition-all">
+                <span class="topo-surface topo-surface-mint w-7 h-7 rounded bg-[#1E1E1E] border border-[#2E2E2E] text-[#F4F4F0] font-mono-tech text-xs font-bold flex items-center justify-center shrink-0"><span class="relative z-10">Ae</span></span>
+                <div class="min-w-0"><div class="text-xs font-semibold truncate">After Effects</div><div class="font-mono-tech text-[9px] text-[#8E8E93]">Motion Graphics</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="discDeckUnit" class="p-4 sm:p-5 bg-[#171717] flex-1 flex flex-col justify-between gap-4">
+            <div class="relative z-10 flex items-center justify-between gap-2">
+              <span class="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#72FA7A]">DISC DECK &amp; PLAYLISTS // SPIN CD OR PIN</span>
+              <button id="shuffleTrackBtn" type="button" class="font-mono-tech text-[10px] uppercase text-[#8E8E93] hover:text-[#72FA7A] cursor-pointer shrink-0">[REROLL]</button>
+            </div>
+            <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              <div class="relative w-28 h-28 sm:w-32 sm:h-32 shrink-0 flex items-center justify-center bg-[#202020] border border-[#2E2E2E] rounded-lg select-none mx-auto sm:mx-0">
+                <div id="cdDiscEl" title="Drag to spin the CD!" class="cd-disc w-20 h-20 sm:w-24 sm:h-24 rounded-full cursor-grab active:cursor-grabbing relative"></div>
+                <div id="cdTonearm" title="Drag the pin on/off the disc!" style="transform-origin: 8px 8px; transform: rotate(24deg);" class="absolute top-2 right-2 w-4 h-16 sm:h-20 cursor-grab active:cursor-grabbing z-10">
+                  <div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#3a3a3a] border border-white/40"></div>
+                  <div class="w-1 h-12 sm:h-16 bg-gradient-to-b from-white/80 to-[#72FA7A] mx-auto -mt-0.5 rounded-full"></div>
+                </div>
+              </div>
+              <div class="min-w-0 flex-1 w-full space-y-3">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-3">
+                    <div class="min-w-0 flex-1">
+                      <div class="font-mono-tech text-[10px] text-[#8E8E93] uppercase">NOW PLAYING (not really lol)</div>
+                      <div id="nowPlayingReadout" class="text-sm font-semibold text-[#F4F4F0] leading-snug break-words mt-0.5">Than now playing (pick the one - datealyfe)</div>
+                    </div>
+                    <div id="cdAudioVisualizer" aria-hidden="true" class="flex items-end gap-[3px] h-8 shrink-0 px-2 py-1 bg-[#121212]/80 border border-[#2E2E2E] rounded">
+                      <span class="viz-bar h-6" style="animation-duration:0.55s; animation-delay:-0.1s;"></span>
+                      <span class="viz-bar h-6" style="animation-duration:0.82s; animation-delay:-0.35s;"></span>
+                      <span class="viz-bar h-6" style="animation-duration:0.64s; animation-delay:-0.2s;"></span>
+                      <span class="viz-bar h-6" style="animation-duration:0.95s; animation-delay:-0.45s;"></span>
+                      <span class="viz-bar h-6" style="animation-duration:0.58s; animation-delay:-0.15s;"></span>
+                      <span class="viz-bar h-6" style="animation-duration:0.78s; animation-delay:-0.5s;"></span>
+                    </div>
+                  </div>
+                  <div class="space-y-1 pt-0.5">
+                    <div class="relative w-full h-1.5 bg-[#252525] border border-[#2E2E2E] rounded-full overflow-hidden">
+                      <div id="cdProgressFill" class="h-full bg-gradient-to-r from-[#2859FF] to-[#72FA7A] rounded-full transition-[width] duration-300 ease-linear" style="width: 32%;"></div>
+                      <div class="cd-progress-glow absolute top-0 bottom-0 w-10 bg-white/35 blur-[2px]"></div>
+                    </div>
+                    <div class="flex items-center justify-between font-mono-tech text-[9px] text-[#72FA7A]">
+                      <span id="cdStateLabel">STATE: PLAYING</span>
+                      <span id="cdTimeReadout" class="text-[#8E8E93]">01:04 / 03:20</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <a href="https://music.youtube.com" target="_blank" rel="noopener noreferrer" data-cursor="PLAY" class="group flex items-center justify-between gap-2 px-3 py-2.5 bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] transition-all">
+                    <div class="min-w-0">
+                      <span class="block font-mono-tech text-[9px] font-bold text-rose-300">YOUTUBE MUSIC</span>
+                      <span class="block text-xs font-semibold truncate group-hover:text-[#72FA7A]">Playlist Gado-Gado</span>
+                    </div>
+                    <span class="text-[#8E8E93] group-hover:text-[#72FA7A] text-xs shrink-0">&#8599;</span>
+                  </a>
+                  <a href="https://soundcloud.com" target="_blank" rel="noopener noreferrer" data-cursor="PLAY" class="group flex items-center justify-between gap-2 px-3 py-2.5 bg-[#252525] border border-[#2E2E2E] hover:border-[#2859FF] transition-all">
+                    <div class="min-w-0">
+                      <span class="block font-mono-tech text-[9px] font-bold text-[#72FA7A]">SOUNDCLOUD</span>
+                      <span class="block text-xs font-semibold truncate group-hover:text-[#72FA7A]">Digicore &amp; Underground</span>
+                    </div>
+                    <span class="text-[#8E8E93] group-hover:text-[#72FA7A] text-xs shrink-0">&#8599;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative border-x border-b border-[#2E2E2E] bg-[#171717]">
+        <div class="relative z-10 px-4 sm:px-5 py-3 border-b border-[#2E2E2E] flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#72FA7A] animate-pulse"></span>
+            <span class="font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#F4F4F0]">PARTNERS &amp; COLLABORATIONS</span>
+          </div>
+          <span id="marqueeStatusHint" class="font-mono-tech text-[10px] sm:text-[11px] text-[#8E8E93]">Hover or tap any logo to inspect notes</span>
+        </div>
+        <div id="logoMarqueeWrapper" class="relative z-10 logo-marquee-wrapper w-full overflow-hidden py-4 sm:py-5">
+          <div id="logoMarqueeTrack" class="logo-marquee-track items-center"></div>
+        </div>
+        <div id="logoFloatingPopover" role="tooltip" class="pointer-events-none fixed z-50 w-64 sm:w-72 bg-[#252525] border border-[#72FA7A] p-4 shadow-2xl opacity-0 scale-95 transition-all duration-200">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span id="popoverPartnerCode" class="px-2 py-0.5 rounded-full bg-[#72FA7A] text-[#111111] font-mono-tech text-[10px] font-bold uppercase">STUDIO // 01</span>
+            <span id="popoverPartnerScope" class="font-mono-tech text-[10px] text-[#2859FF] bg-[#2859FF]/15 px-2 py-0.5 rounded">Brand Identity</span>
+          </div>
+          <h4 id="popoverPartnerName" class="text-sm font-semibold text-[#F4F4F0] mb-1">Virtunix</h4>
+          <p id="popoverPartnerStory" class="text-xs text-[#8E8E93] leading-relaxed">Details appear on hover.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03 — WORKS -->
+  <section id="works" data-section="works" class="relative w-full bg-[#1E1E1E] border-t border-[#2E2E2E] px-3 sm:px-6 lg:px-14 py-12 sm:py-24">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 sm:pb-8 border-b border-[#2E2E2E]">
+        <div>
+          <div class="inline-flex items-center gap-2 mb-2">
+            <span class="w-2.5 h-2.5 bg-[#2859FF]"></span>
+            <span class="font-mono-tech text-[10px] sm:text-xs tracking-[0.2em] uppercase text-[#8E8E93]">03 // SELECTED ARCHIVE</span>
+          </div>
+          <h2 class="leading-none">
+            <span class="font-serif-editorial italic text-3xl sm:text-6xl text-[#F4F4F0] pr-2">Featured</span>
+            <span class="font-pixel-display text-xl sm:text-4xl text-[#F4F4F0]">Works</span>
+          </h2>
+        </div>
+        <div id="workFilters" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button type="button" data-work-filter="ALL" class="work-filter-btn px-3 sm:px-3.5 py-1.5 rounded-full font-mono-tech text-[10px] sm:text-xs font-semibold bg-[#72FA7A] text-[#111111] cursor-pointer">ALL (04)</button>
+          <button type="button" data-work-filter="BRANDING" class="work-filter-btn px-3 sm:px-3.5 py-1.5 rounded-full font-mono-tech text-[10px] sm:text-xs font-medium bg-[#252525] text-[#8E8E93] border border-[#2E2E2E] cursor-pointer">BRANDING</button>
+          <button type="button" data-work-filter="TYPOGRAPHY" class="work-filter-btn px-3 sm:px-3.5 py-1.5 rounded-full font-mono-tech text-[10px] sm:text-xs font-medium bg-[#252525] text-[#8E8E93] border border-[#2E2E2E] cursor-pointer">TYPOGRAPHY</button>
+          <button type="button" data-work-filter="UI/UX" class="work-filter-btn px-3 sm:px-3.5 py-1.5 rounded-full font-mono-tech text-[10px] sm:text-xs font-medium bg-[#252525] text-[#8E8E93] border border-[#2E2E2E] cursor-pointer">UI/UX</button>
+          <button type="button" data-work-filter="DIGITAL ART" class="work-filter-btn px-3 sm:px-3.5 py-1.5 rounded-full font-mono-tech text-[10px] sm:text-xs font-medium bg-[#252525] text-[#8E8E93] border border-[#2E2E2E] cursor-pointer">DIGITAL ART</button>
+        </div>
+      </div>
+
+      <div id="worksGrid" class="grid grid-cols-1 md:grid-cols-2 border-l border-[#2E2E2E]"></div>
+
+      <div class="border-x border-b border-[#2E2E2E] bg-[#171717] p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <span class="relative z-10 font-mono-tech text-[10px] sm:text-xs text-[#8E8E93] text-center sm:text-left">ARCHIVE INDEX // HOVER CARDS TO SLIDE PREVIEW FRAMES</span>
+        <button type="button" disabled class="relative z-10 px-5 py-2 bg-[#252525] border border-[#2E2E2E] font-mono-tech text-xs uppercase text-white/40 cursor-not-allowed">View More Works</button>
+      </div>
+
+      <!-- Terms of Service -->
+      <div class="mt-8 sm:mt-10 border border-[#2E2E2E] bg-[#1A1A1A] grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-8 flex flex-col justify-between lg:border-r border-[#2E2E2E]">
+          <div class="relative z-10 px-4 sm:px-7 py-3.5 bg-[#171717]/90 border-b border-[#2E2E2E] flex items-center justify-between">
+            <span class="font-mono-tech text-[10px] sm:text-xs uppercase tracking-[0.18em] text-[#F4F4F0]"><span class="inline-block w-2 h-2 bg-[#72FA7A] mr-2"></span>TERMS OF SERVICE</span>
+            <span class="font-mono-tech text-[10px] text-[#8E8E93]">REV. 2026.1</span>
+          </div>
+          <div class="relative z-10 p-4 sm:p-7 grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="space-y-1">
+              <div class="font-mono-tech text-xs font-bold text-[#72FA7A]">01 // DEPOSIT</div>
+              <p class="text-xs text-[#8E8E93] leading-relaxed">50% non-refundable upfront deposit to lock your slot, 50% due upon final approval.</p>
+            </div>
+            <div class="space-y-1">
+              <div class="font-mono-tech text-xs font-bold text-[#72FA7A]">02 // REVISIONS</div>
+              <p class="text-xs text-[#8E8E93] leading-relaxed">Up to 3 major revision rounds during concept and refinement stages.</p>
+            </div>
+            <div class="space-y-1">
+              <div class="font-mono-tech text-xs font-bold text-[#72FA7A]">03 // RIGHTS</div>
+              <p class="text-xs text-[#8E8E93] leading-relaxed">Commercial rights transfer upon settlement. Portfolio showcase rights retained unless NDA applies.</p>
+            </div>
+          </div>
+          <div class="relative z-10 px-4 sm:px-7 py-4 border-t border-[#2E2E2E] bg-[#171717]/90 flex flex-wrap items-center justify-between gap-3">
+            <span class="font-mono-tech text-[11px] text-[#8E8E93]">Need complete licensing &amp; rush-fee clauses?</span>
+            <button type="button" disabled class="px-4 py-2 bg-[#252525] border border-[#2E2E2E] font-mono-tech text-xs uppercase text-white/40 cursor-not-allowed">Read Full ToS</button>
+          </div>
+        </div>
+        <div class="lg:col-span-4 p-4 sm:p-5 bg-[#141414] border-t lg:border-t-0 border-[#2E2E2E] flex">
+          <div data-slot="tos-visual-placeholder" class="image-drop-slot slot-crosshair w-full min-h-[180px] border border-dashed border-white/25 p-4 flex flex-col justify-between">
+            <span class="font-mono-tech text-[10px] text-white/45 uppercase">TOS-VISUAL // SLOT</span>
+            <span class="font-mono-tech text-[11px] text-white/55 text-center">[ Terms of Service Image Placeholder ]</span>
+            <span class="font-mono-tech text-[9px] text-white/35 text-right uppercase">data-slot=&quot;tos-visual&quot;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04 — CONTACT -->
+  <footer id="contact" data-section="contact" class="relative w-full bg-[#121316] border-t border-[#2E2E2E] px-3 sm:px-6 lg:px-14 pt-12 sm:pt-16 pb-24 lg:pb-16 overflow-hidden">
+    <div class="relative z-10 max-w-[1440px] mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 pb-6 sm:pb-8 border-b border-[#2E2E2E]/80">
+        <div data-parallax="-4">
+          <div class="inline-flex items-center gap-2 mb-2">
+            <span class="w-2.5 h-2.5 bg-[#72FA7A]"></span>
+            <span class="font-mono-tech text-[10px] sm:text-xs tracking-[0.2em] uppercase text-[#8E8E93]">04 // COMMS TERMINAL</span>
+          </div>
+          <h2 class="leading-none">
+            <span class="font-serif-editorial italic text-3xl sm:text-6xl text-[#F4F4F0] pr-2">Direct</span>
+            <span class="font-pixel-display text-xl sm:text-4xl text-[#F4F4F0]">Transmission</span>
+          </h2>
+        </div>
+        <p data-parallax="6" class="text-xs sm:text-sm text-[#8E8E93] max-w-md sm:text-right">Let's work together, just two of us? (,,&gt;﹏&lt;,,)👉👈 — Select a dialogue branch or press <span class="text-[#72FA7A] font-mono-tech">+</span> for more!</p>
+      </div>
+
+      <div class="pt-8 sm:pt-10 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
+        <div class="lg:col-span-5 flex flex-col gap-3 sm:gap-4">
+          <div data-parallax="5" class="px-3.5 py-2.5 bg-[#141414] border border-[#2E2E2E] flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-widest shadow-lg">
+            <span class="inline-flex items-center gap-2 text-[#72FA7A]"><span class="w-2 h-2 bg-[#72FA7A] animate-ping"></span><span id="vnSignalText">RECEIVING SIGNAL</span></span>
+            <span class="text-[#8E8E93]">CH-07 // GRID</span>
+          </div>
+
+          <div data-parallax="10" class="p-3 bg-[#141414] border border-[#2E2E2E] flex items-center justify-center flex-1 shadow-xl">
+            <div id="vnCommsParallaxFrame" class="comms-glitch-active relative w-full aspect-[3/4] mx-auto max-w-[260px] sm:max-w-[330px]">
+              <div id="vnPortraitDefault" data-slot="vn-comms-portrait" class="image-drop-slot slot-crosshair comms-scanlines relative w-full h-full border border-dashed border-[#2859FF]/75 p-4 flex flex-col justify-between">
+                <div class="flex justify-between font-mono-tech text-[9px] sm:text-[10px] text-[#72FA7A] uppercase"><span>PORTRAIT</span><span>144.80 MHz</span></div>
+                <div class="text-center">
+                  <p class="font-mono-tech text-[11px] sm:text-xs uppercase text-white/70">[ Default Character Portrait ]</p>
+                  <p class="font-mono-tech text-[10px] text-white/40 mt-1">State: IDLE / TALKING</p>
+                </div>
+                <div class="flex justify-between font-mono-tech text-[9px] sm:text-[10px] text-white/50 uppercase"><span>SIGNAL: 98%</span><span class="text-[#2859FF] font-bold">ENCRYPTED</span></div>
+              </div>
+              <div id="vnPortraitGift" data-slot="vn-comms-portrait-gift" class="hidden image-drop-slot slot-crosshair comms-scanlines relative w-full h-full border border-dashed border-[#72FA7A] bg-[#16261a] p-4 flex flex-col justify-between">
+                <div class="flex justify-between font-mono-tech text-[9px] sm:text-[10px] text-[#72FA7A] uppercase"><span>GIFT-REACTION</span><span>AFFECTION +1</span></div>
+                <div class="text-center">
+                  <p id="vnGiftPlaceholderLabel" class="font-mono-tech text-[11px] sm:text-xs uppercase text-[#72FA7A]">[ Gift Reaction Placeholder ]</p>
+                  <p class="font-mono-tech text-[10px] text-white/60 mt-1">Returning to default soon...</p>
+                </div>
+                <div class="flex justify-between font-mono-tech text-[9px] sm:text-[10px] text-[#72FA7A]/70 uppercase"><span>STATUS: BLUSHING</span><span>&hearts;&hearts;&hearts;</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div data-parallax="-4" class="px-3.5 py-2.5 bg-[#1A1A1A] border border-[#2E2E2E] flex justify-between font-mono-tech text-[10px] text-[#8E8E93] shadow-lg">
+            <span>OPERATOR: HOST</span><span class="text-[#72FA7A]">SYNCED // 98%</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col gap-3 sm:gap-4">
+          <div data-parallax="-5" class="p-3.5 sm:p-4 bg-[#171717] border border-[#2E2E2E] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 shadow-lg">
+            <div class="relative z-10 flex items-center gap-3">
+              <div data-slot="chat-avatar" class="image-drop-slot w-10 h-10 sm:w-11 sm:h-11 border border-dashed border-white/30 flex items-center justify-center shrink-0">
+                <span class="font-mono-tech text-[7px] text-white/45">SLOT</span>
+              </div>
+              <div>
+                <div class="flex items-center gap-2"><h3 class="text-sm font-bold">Than</h3><span class="font-mono-tech text-[10px] text-[#72FA7A]">@fathanisty</span></div>
+                <p class="text-[11px] text-[#8E8E93]">Hi, there! I'm using WhatsApp.</p>
+              </div>
+            </div>
+            <button id="lastSeenCycleBtn" type="button" class="relative z-10 px-2.5 sm:px-3 py-1 bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] font-mono-tech text-[9px] sm:text-[10px] cursor-pointer flex items-center gap-2 w-fit">
+              <span class="w-1.5 h-1.5 bg-[#72FA7A] animate-pulse"></span>
+              <span id="lastSeenText">Last seen just now · tweaking Bezier curves</span>
+            </button>
+          </div>
+
+          <div data-parallax="4" class="bg-[#1A1A1A] border border-[#2E2E2E] overflow-hidden flex-1 shadow-xl flex flex-col">
+            <div id="vnChatMessages" class="px-4 sm:px-5 py-4 space-y-2.5 min-h-[240px] max-h-[340px] overflow-y-auto flex-1"></div>
+          </div>
+
+          <div data-parallax="6" class="bg-[#1A1A1A] border border-[#2E2E2E] p-3.5 sm:p-4 space-y-3 relative shadow-lg">
+            <div class="flex items-center justify-between gap-2">
+              <span id="vnBranchLabel" class="font-mono-tech text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-[#72FA7A]">DIALOGUE BRANCH // ROOT MENU</span>
+              <button id="resetChatBtn" type="button" class="font-mono-tech text-[9px] sm:text-[10px] uppercase text-[#8E8E93] hover:text-[#72FA7A] cursor-pointer shrink-0">[RESTART]</button>
+            </div>
+            <div id="vnDialogueChoices" class="flex flex-wrap gap-1.5 sm:gap-2"></div>
+
+            <div id="vnPlusMenu" class="hidden absolute bottom-16 left-3.5 sm:left-4 z-30 w-52 bg-[#141414] border border-[#72FA7A] shadow-2xl p-1.5 space-y-1">
+              <button type="button" disabled class="w-full px-3 py-2 text-left font-mono-tech text-[11px] text-white/35 bg-[#1E1E1E] border border-[#2E2E2E] cursor-not-allowed flex items-center justify-between">
+                <span>🖼 Images</span><span class="text-[9px]">SOON</span>
+              </button>
+              <button id="openGiftChoicesBtn" type="button" class="w-full px-3 py-2 text-left font-mono-tech text-[11px] text-[#72FA7A] hover:bg-[#72FA7A] hover:text-[#111] transition-colors cursor-pointer flex items-center justify-between">
+                <span>🎁 Gift</span><span>&rarr;</span>
+              </button>
+            </div>
+
+            <form id="vnSendForm" class="flex items-stretch gap-2">
+              <button id="vnPlusBtn" type="button" aria-label="Open attachment & gift menu" data-cursor="+" class="w-10 shrink-0 flex items-center justify-center bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] hover:text-[#72FA7A] font-mono-tech text-base font-bold cursor-pointer">+</button>
+              <div class="flex-1 min-w-0 flex items-center bg-[#141414] border border-[#2E2E2E] px-2.5 sm:px-3 py-2">
+                <span class="font-mono-tech text-xs text-[#72FA7A] mr-2">&gt;</span>
+                <input id="vnTypingInput" type="text" readonly placeholder="Select a choice or gift..." class="w-full bg-transparent outline-none text-[11px] sm:text-xs text-[#F4F4F0] truncate" />
+              </div>
+              <button id="vnSendBtn" type="submit" class="topo-surface px-4 sm:px-5 py-2 bg-[#2859FF] hover:bg-[#1f4ce6] border-l-4 border-[#72FA7A] font-mono-tech text-[11px] sm:text-xs font-bold uppercase cursor-pointer shrink-0"><span class="relative z-10">SEND &rarr;</span></button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#8E8E93]">
+        <span><strong class="text-[#F4F4F0]">Alfath Lare Sae</strong> &bull; @fathanisty</span>
+        <span class="font-mono-tech text-[11px]">&copy; 2026 GRAPHIC DESIGN PORTFOLIO</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CV VIEWER OVERLAY -->
+  <!div id="cvModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-8">
+    <div id="cvModalBackdrop" class="modal-backdrop absolute inset-0 bg-black/85 backdrop-blur-sm cursor-pointer"></div>
+    <div class="modal-panel relative z-10 w-full max-w-3xl max-h-[90vh] bg-[#1E1E1E] border border-[#72FA7A] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-4 sm:px-5 py-3.5 bg-[#171717] border-b border-[#2E2E2E] flex items-center justify-between">
+        <span id="cvModalTitle" class="font-mono-tech text-[10px] sm:text-xs font-bold text-[#72FA7A] uppercase truncate pr-2">CURRICULUM VITAE</span>
+        <button id="closeCvModalBtn" type="button" class="px-2.5 sm:px-3 py-1 border border-[#2E2E2E] hover:border-[#72FA7A] font-mono-tech text-[10px] sm:text-xs cursor-pointer shrink-0">CLOSE [ESC]</button>
+      </div>
+      <div id="cvModalBody" class="p-4 sm:p-8 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- FULL CASE STUDY POP-UP WITH STICKY CTA BUTTON -->
+  <div id="projectModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-8">
+    <div id="projectModalBackdrop" class="modal-backdrop absolute inset-0 bg-black/85 backdrop-blur-sm cursor-pointer"></div>
+    <div class="modal-panel relative z-10 w-full max-w-3xl max-h-[90vh] bg-[#1E1E1E] border border-[#2E2E2E] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#171717] border-b border-[#2E2E2E] flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2 sm:gap-3">
+          <span id="modalIndexTag" class="font-mono-tech text-[10px] sm:text-xs text-[#8E8E93]">PROJECT // 01</span>
+          <span id="modalPillTag" class="px-2 sm:px-2.5 py-0.5 rounded-full bg-[#72FA7A] text-[#111] font-mono-tech text-[10px] sm:text-[11px] font-bold">BRANDING</span>
+        </div>
+        <button id="closeProjectModal" type="button" class="px-2.5 sm:px-3 py-1 border border-[#2E2E2E] hover:border-[#72FA7A] font-mono-tech text-[10px] sm:text-xs cursor-pointer">CLOSE [ESC]</button>
+      </div>
+      <div id="projectModalBody" class="p-4 sm:p-8 overflow-y-auto flex-1 space-y-5"></div>
+      <div id="projectModalStickyFooter" class="sticky bottom-0 z-20 px-4 sm:px-6 py-3.5 sm:py-4 bg-[#171717]/95 backdrop-blur-md border-t border-[#2E2E2E] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shrink-0">
+        <span id="modalApplyHint" class="font-mono-tech text-[10px] sm:text-[11px] text-[#8E8E93]">Applied on target platform / social</span>
+        <a id="modalApplyBtn" href="#" class="topo-surface inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#2859FF] hover:bg-[#1f4ce6] border-l-4 border-[#72FA7A] font-mono-tech text-xs font-bold uppercase text-[#F4F4F0] transition-colors">
+          <span class="relative z-10">Open Live Design ↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (typeof text === 'string') node.textContent = text;
+      return node;
+    }
+
+    const statusToast = document.getElementById('statusToast');
+    const statusToastText = document.getElementById('statusToastText');
+    let toastTimer = null;
+    function showToast(msg) {
+      statusToastText.textContent = msg;
+      statusToast.classList.remove('-translate-y-12', 'opacity-0');
+      statusToast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        statusToast.classList.add('-translate-y-12', 'opacity-0');
+        statusToast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2400);
+    }
+
+    // A. HERO SWIRLING GRADIENT CANVAS
+    const heroMeshCanvas = document.getElementById('heroMeshCanvas');
+    const hCtx = heroMeshCanvas ? heroMeshCanvas.getContext('2d') : null;
+    let heroMouseX = 0.5, heroMouseY = 0.5;
+    let heroSmoothX = 0.5, heroSmoothY = 0.5;
+    let heroTime = 0;
+
+    function resizeHeroCanvas() {
+      if (!heroMeshCanvas) return;
+      const w = heroMeshCanvas.parentElement.clientWidth || window.innerWidth;
+      const h = heroMeshCanvas.parentElement.clientHeight || window.innerHeight;
+      heroMeshCanvas.width = Math.max(320, Math.round(w * 0.45));
+      heroMeshCanvas.height = Math.max(240, Math.round(h * 0.45));
+    }
+
+    function drawHeroSwirl() {
+      if (!hCtx) return;
+      heroTime += 0.007;
+      heroSmoothX += (heroMouseX - heroSmoothX) * 0.04;
+      heroSmoothY += (heroMouseY - heroSmoothY) * 0.04;
+      const w = heroMeshCanvas.width, h = heroMeshCanvas.height;
+      hCtx.fillStyle = '#171717';
+      hCtx.fillRect(0, 0, w, h);
+      const blobs = [
+        { x: w * (0.5 + 0.08 * Math.sin(heroTime * 0.8) + (heroSmoothX - 0.5) * 0.12), y: h * (0.5 + 0.08 * Math.cos(heroTime * 0.7) + (heroSmoothY - 0.5) * 0.12), r: Math.max(w, h) * 0.46, c1: 'rgba(114, 250, 122, 0.22)', c2: 'rgba(114, 250, 122, 0)' },
+        { x: w * (0.5 + 0.09 * Math.cos(heroTime * 0.65) + (heroSmoothX - 0.5) * 0.14), y: h * (0.5 + 0.09 * Math.sin(heroTime * 0.75) + (heroSmoothY - 0.5) * 0.14), r: Math.max(w, h) * 0.38, c1: 'rgba(244, 244, 240, 0.12)', c2: 'rgba(244, 244, 240, 0)' },
+        { x: w * (0.5 + 0.07 * Math.sin(heroTime * 0.55 + 1.2) + (heroSmoothX - 0.5) * 0.1), y: h * (0.5 + 0.07 * Math.cos(heroTime * 0.65) - (heroSmoothY - 0.5) * 0.1), r: Math.max(w, h) * 0.48, c1: 'rgba(40, 89, 255, 0.26)', c2: 'rgba(23, 23, 23, 0)' }
+      ];
+      hCtx.globalCompositeOperation = 'screen';
+      for (const b of blobs) {
+        const g = hCtx.createRadialGradient(b.x, b.y, b.r * 0.04, b.x, b.y, b.r);
+        g.addColorStop(0, b.c1);
+        g.addColorStop(1, b.c2);
+        hCtx.fillStyle = g;
+        hCtx.beginPath();
+        hCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        hCtx.fill();
+      }
+      hCtx.globalCompositeOperation = 'source-over';
+      const edgeFade = hCtx.createRadialGradient(w * 0.5, h * 0.5, Math.min(w, h) * 0.12, w * 0.5, h * 0.5, Math.max(w, h) * 0.62);
+      edgeFade.addColorStop(0, 'rgba(23, 23, 23, 0)');
+      edgeFade.addColorStop(1, 'rgba(23, 23, 23, 0.88)');
+      hCtx.fillStyle = edgeFade;
+      hCtx.fillRect(0, 0, w, h);
+      requestAnimationFrame(drawHeroSwirl);
+    }
+
+    // B. HERO YEAR COUNTDOWN ROLL
+    const heroYearTop = document.getElementById('heroYearTop');
+    const heroYearBottom = document.getElementById('heroYearBottom');
+    const heroYearWrap = document.getElementById('heroYearWrap');
+    let yearAnimating = false;
+    function playYearCountdown() {
+      if (yearAnimating || !heroYearBottom) return;
+      yearAnimating = true;
+      heroYearBottom.classList.remove('year-settled');
+      heroYearTop.textContent = '20';
+      const steps = [20, 21, 22, 23, 24, 25, 26, 27, 26];
+      let idx = 0;
+      function nextStep() {
+        const val = steps[idx];
+        heroYearBottom.textContent = String(val);
+        heroYearBottom.style.color = val === 27 ? '#2859FF' : val === 26 && idx === steps.length - 1 ? '#F4F4F0' : '#72FA7A';
+        idx += 1;
+        if (idx < steps.length) {
+          const delay = idx === steps.length - 1 ? 260 : 120 + idx * 14;
+          setTimeout(nextStep, delay);
+        } else {
+          heroYearBottom.style.color = '';
+          heroYearBottom.classList.add('year-settled');
+          yearAnimating = false;
+        }
+      }
+      nextStep();
+    }
+    if (heroYearWrap) heroYearWrap.addEventListener('click', playYearCountdown);
+
+    // C. PARALLAX & TOPO
+    const heroSection = document.getElementById('hero');
+    window.addEventListener('mousemove', (e) => {
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+      document.querySelectorAll('[data-parallax]').forEach((node) => {
+        const speed = parseFloat(node.getAttribute('data-parallax')) || 10;
+        node.style.transform = `translate3d(${(nx * speed).toFixed(1)}px, ${(ny * speed).toFixed(1)}px, 0)`;
+      });
+      if (heroSection) {
+        const rect = heroSection.getBoundingClientRect();
+        heroMouseX = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
+        heroMouseY = Math.max(0, Math.min(1, (e.clientY - rect.top) / Math.max(1, rect.height)));
+      }
+      document.querySelectorAll('.topo-surface').forEach((surf) => {
+        surf.style.setProperty('--topo-x', `${(nx * 14).toFixed(1)}px`);
+        surf.style.setProperty('--topo-y', `${(ny * 10).toFixed(1)}px`);
+        surf.style.setProperty('--topo-r', `${(nx * 2).toFixed(2)}deg`);
+      });
+    }, { passive: true });
+
+    // RULER
+    const architecturalRuler = document.getElementById('architecturalRuler');
+    const rulerTicksLayer = document.getElementById('rulerTicksLayer');
+    const rulerNeedle = document.getElementById('rulerNeedle');
+    const rulerReadout = document.getElementById('rulerReadout');
+    const verticalProgressBar = document.getElementById('verticalProgressBar');
+    function buildRuler() {
+      rulerTicksLayer.replaceChildren();
+      for (let i = 0; i <= 40; i++) {
+        const pct = (i / 40) * 100;
+        const isMajor = i % 8 === 0;
+        const tick = el('div', 'absolute left-0 right-0 flex items-center');
+        tick.style.top = pct + '%';
+        tick.appendChild(el('span', isMajor ? 'w-4 h-[1px] bg-white/55' : 'w-2 h-[1px] bg-white/20'));
+        rulerTicksLayer.appendChild(tick);
+      }
+    }
+    function updateRuler() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      const pct = ratio * 100;
+      rulerNeedle.style.top = pct.toFixed(2) + '%';
+      verticalProgressBar.style.height = pct.toFixed(2) + '%';
+      rulerReadout.textContent = String(Math.round(pct)).padStart(2, '0');
+    }
+    let draggingRuler = false;
+    function scrubRuler(y) {
+      const r = architecturalRuler.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (y - r.top) / r.height));
+      window.scrollTo({ top: ratio * (document.documentElement.scrollHeight - window.innerHeight), behavior: 'auto' });
+    }
+    architecturalRuler.addEventListener('pointerdown', (e) => { draggingRuler = true; architecturalRuler.setPointerCapture(e.pointerId); scrubRuler(e.clientY); });
+    architecturalRuler.addEventListener('pointermove', (e) => { if (draggingRuler) scrubRuler(e.clientY); });
+    architecturalRuler.addEventListener('pointerup', (e) => { draggingRuler = false; architecturalRuler.releasePointerCapture(e.pointerId); });
+    window.addEventListener('scroll', updateRuler, { passive: true });
+    window.addEventListener('resize', () => { updateRuler(); resizeHeroCanvas(); }, { passive: true });
+
+    // CLOCK
+    function updateClock() {
+      try {
+        const now = new Date();
+        const t = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).format(now);
+        const h24 = parseInt(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', hour12: false }).format(now), 10);
+        document.getElementById('liveGmt7Clock').textContent = t;
+        document.getElementById('liveGmt7ClockMobile').textContent = 'GMT+7 • ' + t;
+        document.getElementById('nightOwlNotice').classList.toggle('hidden', !(h24 >= 18 || h24 < 5));
+      } catch (e) {}
+    }
+
+    // HERO PILLS
+    const INITIAL_PILLS = [
+      { text: 'Layout', left: '2%', top: '76%' },
+      { text: 'Branding', left: '22%', top: '42%' },
+      { text: 'Logo', left: '37%', top: '76%' },
+      { text: 'UI/UX', left: '58%', top: '18%' },
+      { text: 'Digital Art', left: '64%', top: '76%' },
+      { text: 'And More!', left: '82%', top: '42%' }
+    ];
+    const MERGE_DICT = {
+      'Layout+Branding': 'Brand System', 'Branding+Logo': 'Visual Identity',
+      'Logo+UI/UX': 'Iconic Interface', 'UI/UX+Digital Art': 'Interactive Art',
+      'Layout+Logo': 'Grid Mark', 'Branding+Digital Art': 'Art Direction'
+    };
+    const heroPillsLayer = document.getElementById('heroPillsLayer');
+    function getMergedWord(a, b) {
+      if (MERGE_DICT[a + '+' + b]) return MERGE_DICT[a + '+' + b];
+      if (MERGE_DICT[b + '+' + a]) return MERGE_DICT[b + '+' + a];
+      return a.split(' ')[0] + ' ' + b.split(' ')[0];
+    }
+    function renderHeroPills() {
+      heroPillsLayer.replaceChildren();
+      INITIAL_PILLS.forEach((p) => createDraggablePill(p.text, p.left, p.top));
+    }
+    function createDraggablePill(text, leftCss, topCss) {
+      const pill = el('div', 'hero-pill pointer-events-auto absolute px-2 sm:px-3 py-0.5 sm:py-1 text-[8px] sm:text-xs cursor-grab whitespace-nowrap', text);
+      pill.style.left = leftCss; pill.style.top = topCss;
+      let startX = 0, startY = 0, origLeft = 0, origTop = 0, isDrag = false;
+      pill.addEventListener('pointerdown', (e) => {
+        isDrag = true; pill.classList.add('is-dragging'); pill.setPointerCapture(e.pointerId);
+        const parentRect = heroPillsLayer.getBoundingClientRect();
+        const rect = pill.getBoundingClientRect();
+        startX = e.clientX; startY = e.clientY;
+        origLeft = rect.left - parentRect.left; origTop = rect.top - parentRect.top;
+        e.stopPropagation();
+      });
+      pill.addEventListener('pointermove', (e) => {
+        if (!isDrag) return;
+        const parentRect = heroPillsLayer.getBoundingClientRect();
+        pill.style.left = ((origLeft + (e.clientX - startX)) / parentRect.width * 100) + '%';
+        pill.style.top = ((origTop + (e.clientY - startY)) / parentRect.height * 100) + '%';
+      });
+      pill.addEventListener('pointerup', (e) => {
+        if (!isDrag) return;
+        isDrag = false; pill.classList.remove('is-dragging'); pill.releasePointerCapture(e.pointerId);
+        const r1 = pill.getBoundingClientRect();
+        const others = Array.from(heroPillsLayer.querySelectorAll('.hero-pill')).filter((x) => x !== pill);
+        for (const other of others) {
+          const r2 = other.getBoundingClientRect();
+          if (!(r1.right < r2.left || r1.left > r2.right || r1.bottom < r2.top || r1.top > r2.bottom)) {
+            const newWord = getMergedWord(pill.textContent, other.textContent);
+            pill.textContent = newWord;
+            pill.classList.remove('pill-merge-pop'); void pill.offsetWidth; pill.classList.add('pill-merge-pop');
+            other.remove(); showToast('Merged into: ' + newWord + '!'); break;
+          }
+        }
+      });
+      heroPillsLayer.appendChild(pill);
+    }
+    document.getElementById('resetPillsBtn').addEventListener('click', () => { renderHeroPills(); showToast('Pills reset!'); });
+
+    // PORTRAIT & DECK.FX
+    const interactivePortraitCard = document.getElementById('interactivePortraitCard');
+    const portraitClickCounter = document.getElementById('portraitClickCounter');
+    const portraitSpeechText = document.getElementById('portraitSpeechText');
+    const portraitStageTag = document.getElementById('portraitStageTag');
+    const s1 = document.getElementById('portraitStage1');
+    const s2 = document.getElementById('portraitStage2');
+    const s3 = document.getElementById('portraitStage3');
+    const sPaint = document.getElementById('portraitStagePaint');
+    let portraitClicks = 0, activePsTool = null, portraitHistory = ['stage1'], historyIdx = 0;
+    function showPortraitState(state) {
+      [s1, s2, s3, sPaint].forEach((n) => n.classList.add('hidden'));
+      if (state === 'stage1') { s1.classList.remove('hidden'); portraitStageTag.textContent = 'STAGE 01 / 03'; }
+      else if (state === 'stage2') { s2.classList.remove('hidden'); portraitStageTag.textContent = 'STAGE 02 / 03'; }
+      else if (state === 'stage3') { s3.classList.remove('hidden'); portraitStageTag.textContent = 'STAGE 03 / 03'; }
+      else if (state === 'paint') { sPaint.classList.remove('hidden'); portraitStageTag.textContent = 'PAINT SPLASHED'; }
+    }
+    function pushHistory(state) {
+      portraitHistory = portraitHistory.slice(0, historyIdx + 1);
+      portraitHistory.push(state);
+      historyIdx = portraitHistory.length - 1;
+      showPortraitState(state);
+    }
+    function spawnHeart(x, y) {
+      const h = el('span', 'floating-heart-particle text-lg select-none', '\u2665');
+      h.style.color = ['#72FA7A', '#FF5E8E', '#2859FF', '#F4F4F0'][Math.floor(Math.random() * 4)];
+      h.style.left = x + 'px'; h.style.top = y + 'px';
+      h.style.setProperty('--drift-x', (Math.random() * 40 - 20).toFixed(0) + 'px');
+      h.style.setProperty('--drift-x2', (Math.random() * 60 - 30).toFixed(0) + 'px');
+      document.body.appendChild(h);
+      h.addEventListener('animationend', () => h.remove());
+    }
+    interactivePortraitCard.addEventListener('click', (e) => {
+      if (activePsTool === 'bucket') {
+        pushHistory('paint'); portraitSpeechText.textContent = 'Hei! Jangan tiba-tiba mengguyurku dengan cat dong! (>﹏<)';
+        showToast('Color Bucket applied!'); return;
+      }
+      portraitClicks += 1;
+      portraitClickCounter.textContent = String(portraitClicks).padStart(2, '0');
+      const r = interactivePortraitCard.getBoundingClientRect();
+      spawnHeart(e.clientX || r.left + r.width/2, e.clientY || r.top + r.height/2);
+      if (portraitClicks === 5) { pushHistory('stage2'); portraitSpeechText.textContent = "H-hey!! Stop clicking me so much! (＞﹏＜)"; }
+      else if (portraitClicks > 5 && portraitClicks < 50) { portraitSpeechText.textContent = "I told you not to keep clicking me...! (" + portraitClicks + " clicks)"; }
+      else if (portraitClicks === 50) { pushHistory('stage3'); portraitSpeechText.textContent = 'E-enough... please... ah.. ah..'; }
+    });
+    document.getElementById('resetPokeBtn').addEventListener('click', () => {
+      portraitClicks = 0; portraitClickCounter.textContent = '00'; pushHistory('stage1');
+      portraitSpeechText.textContent = "H-hey! Welcome to my dossier~ Feel free to poke my portrait! (´• ω •`)";
+      showToast('Poke count reset to 0!');
+    });
+    const psToolbar = document.getElementById('psToolbar');
+    const togglePsToolbarBtn = document.getElementById('togglePsToolbarBtn');
+    togglePsToolbarBtn.addEventListener('click', () => {
+      const open = psToolbar.classList.toggle('is-open');
+      togglePsToolbarBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.querySelectorAll('.ps-tool-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const t = btn.getAttribute('data-ps-tool');
+        activePsTool = activePsTool === t ? null : t;
+        document.querySelectorAll('.ps-tool-btn').forEach((b) => b.classList.remove('bg-[#2859FF]', 'border-[#72FA7A]'));
+        if (activePsTool) { btn.classList.add('bg-[#2859FF]', 'border-[#72FA7A]'); showToast('Tool active: ' + activePsTool.toUpperCase()); }
+        else { showToast('Tool deactivated'); }
+      });
+    });
+    document.getElementById('psUndoBtn').addEventListener('click', () => {
+      if (historyIdx > 0) { historyIdx -= 1; showPortraitState(portraitHistory[historyIdx]); portraitSpeechText.textContent = 'Phew... undone back to previous state.'; showToast('Undo'); }
+    });
+    document.getElementById('psRedoBtn').addEventListener('click', () => {
+      if (historyIdx < portraitHistory.length - 1) { historyIdx += 1; showPortraitState(portraitHistory[historyIdx]); if (portraitHistory[historyIdx] === 'paint') portraitSpeechText.textContent = 'Yahhh diguyur cat lagi! (>﹏<)'; showToast('Redo'); }
+    });
+
+    const phoneStrapRig = document.getElementById('phoneStrapRig');
+    const phoneStrapContainer = document.getElementById('phoneStrapContainer');
+    if (phoneStrapContainer) {
+      phoneStrapContainer.addEventListener('mousemove', (e) => {
+        const r = phoneStrapContainer.getBoundingClientRect();
+        const angle = Math.max(-32, Math.min(32, -((e.clientX - (r.left + r.width / 2)) * 1.4)));
+        phoneStrapRig.style.transform = 'rotate(' + angle.toFixed(1) + 'deg)';
+      });
+      phoneStrapContainer.addEventListener('mouseleave', () => { phoneStrapRig.style.transform = 'rotate(0deg)'; });
+    }
+
+    // MODAL HELPERS
+    function animateOpenModal(modalEl) { modalEl.classList.remove('hidden', 'modal-is-closing'); modalEl.classList.add('flex', 'modal-is-opening'); }
+    function animateCloseModal(modalEl) {
+      if (modalEl.classList.contains('hidden')) return;
+      modalEl.classList.remove('modal-is-opening'); modalEl.classList.add('modal-is-closing');
+      setTimeout(() => { modalEl.classList.add('hidden'); modalEl.classList.remove('flex', 'modal-is-closing'); }, 220);
+    }
+
+    // CV MODAL
+    const cvModal = document.getElementById('cvModal');
+    const cvModalTitle = document.getElementById('cvModalTitle');
+    const cvModalBody = document.getElementById('cvModalBody');
+    function openCv(mode) {
+      cvModalBody.replaceChildren();
+      if (mode === 'creative') {
+        cvModalTitle.textContent = 'CV KREATIF // ALFATH LARE SAE (2026)';
+        const header = el('div', 'topo-surface p-5 bg-[#2859FF] text-[#F4F4F0] border-l-8 border-[#72FA7A] mb-5');
+        header.append(el('div', 'relative z-10 font-serif-editorial italic text-3xl sm:text-4xl', 'Alfath Lare Sae'), el('div', 'relative z-10 font-mono-tech text-xs mt-1', '@THAN4LARA • Graphic Designer • GMT+7'));
+        cvModalBody.append(header, el('p', 'text-sm text-[#8E8E93] mb-4', 'Multidisciplinary visual designer specializing in Swiss architectural grids, custom display typography, brand identities, and tactile web interfaces.'), el('div', 'font-mono-tech text-xs text-[#72FA7A] mb-2', '// EXPERIENCE & PROJECTS'), el('div', 'text-sm text-[#F4F4F0] space-y-2', '• 3+ Years Freelance Graphic & UI/UX Designer (28+ Clients, 45+ Projects Delivered)'));
+      } else {
+        cvModalTitle.textContent = 'CV BIASA (ATS / FORMAL) // ALFATH LARE SAE';
+        const sheet = el('div', 'bg-[#F4F4F0] text-[#111] p-5 sm:p-6 space-y-4 font-sans');
+        sheet.append(el('h3', 'text-2xl font-bold', 'Alfath Lare Sae'), el('p', 'text-xs text-[#444]', 'Indonesia (GMT+7) | alarathan@gmail.com | @THAN4LARA'), el('hr', 'border-[#ccc]'), el('div', 'text-xs font-bold uppercase tracking-wider', 'Summary'), el('p', 'text-sm', 'Detail-oriented Graphic Designer with 3+ years of experience delivering brand identity systems, editorial layouts, typography specimens, and digital UI/UX.'), el('div', 'text-xs font-bold uppercase tracking-wider pt-2', 'Core Tools'), el('p', 'text-sm', 'Adobe Illustrator, Figma, Adobe Photoshop, Adobe InDesign, Glyphs 3, After Effects'));
+        cvModalBody.appendChild(sheet);
+      }
+      animateOpenModal(cvModal);
+    }
+    document.getElementById('openCvCreativeBtn').addEventListener('click', () => openCv('creative'));
+    document.getElementById('openCvStandardBtn').addEventListener('click', () => openCv('standard'));
+    document.getElementById('closeCvModalBtn').addEventListener('click', () => animateCloseModal(cvModal));
+    document.getElementById('cvModalBackdrop').addEventListener('click', () => animateCloseModal(cvModal));
+
+    // CD DECK
+    const TRACKLIST = [
+      'pick the one - datealyfe', 'smile - remilia', 'dumb - fabs',
+      'いますぐ輪廻 (feat. Hatsune Miku) - NAKISO', 'fate/endless line - miraie',
+      'dimension shift - miraie', 'little bunny - TeishotokuP', '矛盾 - z²',
+      'Obedient - drain gang', 'angel - highvyn',
+      'numb numb (feat. Hatsune Miku & Kasane Teto) - TAK', 'TL;DR - drain gang',
+      "Voyaging Star's Farewell - Tarokiki", 'A Bouquet for Tomorrow - Ream雨舒',
+      'Homecoming Star from the Unbound - R!N'
+    ];
+    let trackIdx = -1, cdElapsed = 64;
+    const cdTotal = 200;
+    const cdProgressFill = document.getElementById('cdProgressFill');
+    const cdTimeReadout = document.getElementById('cdTimeReadout');
+    const discDeckUnit = document.getElementById('discDeckUnit');
+    function fmtSec(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0'); }
+    function updateCdProgressUI() {
+      if (cdProgressFill) cdProgressFill.style.width = Math.min(100, (cdElapsed / cdTotal) * 100).toFixed(1) + '%';
+      if (cdTimeReadout) cdTimeReadout.textContent = fmtSec(cdElapsed) + ' / ' + fmtSec(cdTotal);
+    }
+    function pickTrack() {
+      let n = Math.floor(Math.random() * TRACKLIST.length);
+      if (n === trackIdx) n = (n + 1) % TRACKLIST.length;
+      trackIdx = n; cdElapsed = 0; updateCdProgressUI();
+      document.getElementById('nowPlayingReadout').textContent = 'Than now playing (' + TRACKLIST[trackIdx] + ')';
+    }
+    document.getElementById('shuffleTrackBtn').addEventListener('click', pickTrack);
+    const cdDiscEl = document.getElementById('cdDiscEl');
+    const cdTonearm = document.getElementById('cdTonearm');
+    const cdStateLabel = document.getElementById('cdStateLabel');
+    let cdAngle = 0, cdSpinning = true, isDraggingCd = false, cdLastAngle = 0;
+    setInterval(() => { if (cdSpinning && !isDraggingCd) { cdElapsed = (cdElapsed + 1) % cdTotal; updateCdProgressUI(); } }, 1000);
+    function spinLoop() { if (cdSpinning && !isDraggingCd) { cdAngle = (cdAngle + 0.9) % 360; cdDiscEl.style.transform = 'rotate(' + cdAngle.toFixed(1) + 'deg)'; } requestAnimationFrame(spinLoop); }
+    function getPointerAngle(elem, clientX, clientY) { const r = elem.getBoundingClientRect(); return Math.atan2(clientY - (r.top + r.height/2), clientX - (r.left + r.width/2)) * (180 / Math.PI); }
+    cdDiscEl.addEventListener('pointerdown', (e) => { isDraggingCd = true; cdLastAngle = getPointerAngle(cdDiscEl, e.clientX, e.clientY); cdDiscEl.setPointerCapture(e.pointerId); });
+    cdDiscEl.addEventListener('pointermove', (e) => { if (!isDraggingCd) return; const cur = getPointerAngle(cdDiscEl, e.clientX, e.clientY); cdAngle += (cur - cdLastAngle); cdLastAngle = cur; cdDiscEl.style.transform = 'rotate(' + cdAngle.toFixed(1) + 'deg)'; });
+    cdDiscEl.addEventListener('pointerup', (e) => { isDraggingCd = false; cdDiscEl.releasePointerCapture(e.pointerId); });
+    let isDraggingPin = false;
+    cdTonearm.addEventListener('pointerdown', (e) => { isDraggingPin = true; cdTonearm.setPointerCapture(e.pointerId); });
+    cdTonearm.addEventListener('pointermove', (e) => {
+      if (!isDraggingPin) return;
+      const r = cdTonearm.parentElement.getBoundingClientRect();
+      const armDeg = Math.max(-18, Math.min(34, (1 - (e.clientX - r.left) / r.width) * 44));
+      cdTonearm.style.transform = 'rotate(' + armDeg.toFixed(1) + 'deg)';
+      cdSpinning = armDeg > 8; cdStateLabel.textContent = cdSpinning ? 'STATE: SPINNING' : 'STATE: PAUSED (PIN LIFTED)';
+      if (discDeckUnit) discDeckUnit.classList.toggle('viz-paused', !cdSpinning);
+    });
+    cdTonearm.addEventListener('pointerup', (e) => { isDraggingPin = false; cdTonearm.releasePointerCapture(e.pointerId); });
+
+    // LOGO MARQUEE
+    const PARTNER_LOGOS = [
+      { code: 'STUDIO // 01', name: 'Kinetik Foundry', scope: 'Brand Identity', story: 'Collaborated on modular identity system and stencil logotype.' },
+      { code: 'STUDIO // 02', name: 'Nocturne Lab', scope: 'Key Visual', story: 'Directed stylized cel-shaded key visuals and cover art.' },
+      { code: 'PRESS // 03', name: 'Arka Press', scope: 'Editorial Grid', story: 'Engineered multi-column Swiss editorial grids for zine editions.' },
+      { code: 'DIGITAL // 04', name: 'Synthetix UI', scope: 'Design System', story: 'Built dark-mode UI component tokens and landing architecture.' },
+      { code: 'EVENT // 05', name: 'Monolith Fest', scope: 'Festival ID', story: 'Designed stage graphics, credentials, and kinetic bumpers.' },
+      { code: 'BRAND // 06', name: 'Vektor Goods', scope: 'Packaging', story: 'Created industrial packaging labels and stamp monograms.' }
+    ];
+    const logoMarqueeTrack = document.getElementById('logoMarqueeTrack');
+    const logoMarqueeWrapper = document.getElementById('logoMarqueeWrapper');
+    const logoPopover = document.getElementById('logoFloatingPopover');
+    function buildMarquee() {
+      logoMarqueeTrack.replaceChildren();
+      PARTNER_LOGOS.concat(PARTNER_LOGOS).forEach((p) => {
+        const btn = el('button', 'mx-2 sm:mx-2.5 w-[160px] sm:w-[200px] h-[64px] sm:h-[72px] bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] flex items-center justify-center font-mono-tech text-[10px] sm:text-xs text-white/40 cursor-pointer shrink-0', '[LOGO SLOT]');
+        btn.addEventListener('mouseenter', () => {
+          document.getElementById('popoverPartnerCode').textContent = p.code;
+          document.getElementById('popoverPartnerScope').textContent = p.scope;
+          document.getElementById('popoverPartnerName').textContent = p.name;
+          document.getElementById('popoverPartnerStory').textContent = p.story;
+          logoMarqueeWrapper.classList.add('is-paused');
+          const r = btn.getBoundingClientRect();
+          logoPopover.style.left = Math.max(12, Math.min(window.innerWidth - 280, r.left)) + 'px';
+          logoPopover.style.top = Math.max(12, r.top - 125) + 'px';
+          logoPopover.classList.remove('opacity-0', 'scale-95'); logoPopover.classList.add('opacity-100', 'scale-100');
+        });
+        btn.addEventListener('mouseleave', () => {
+          logoMarqueeWrapper.classList.remove('is-paused');
+          logoPopover.classList.add('opacity-0', 'scale-95'); logoPopover.classList.remove('opacity-100', 'scale-100');
+        });
+        logoMarqueeTrack.appendChild(btn);
+      });
+    }
+
+    // WORKS (KINETIK LINKS TO SEPARATE kinetik.html FILE)
+    const PORTFOLIO_WORKS = [
+      {
+        index: '01',
+        title: 'Parangga Display Typeface',
+        category: 'TYPOGRAPHY',
+        publishDate: '18 Oct 2026',
+        hasSecondSlide: true,
+        collaborators: ['AL'],
+        software: ['Ai', 'Ps', 'Id'],
+        summary: 'PARANGGA is a decorative typeface inspired by Batik Parang Solo, featuring slender, ornamental, and dynamic letterforms.',
+        description: 'PARANGGA is a decorative typeface inspired by the traditional Batik Parang Solo motif, incorporating its distinctive diagonal patterns and curves into slender, ornamental, and dynamic letterforms.',
+        applyLabel: 'Visit →',
+        applyHint: 'Open new page for Parangga Display Typeface',
+        applyUrl: 'kinetik.html',
+        isInternalPage: true
+      },
+      {
+        index: '02',
+        title: 'Monolith Display Type',
+        category: 'TYPOGRAPHY',
+        publishDate: '02 Dec 2026',
+        hasSecondSlide: true,
+        collaborators: ['AL'],
+        software: ['Gl', 'Ai', 'Id'],
+        summary: 'Custom high-contrast display typeface paired with a brutalist architecture specimen.',
+        description: 'An experimental italic display typeface crafted in Glyphs 3 and refined in Illustrator. Includes custom ligatures, specimen posters, and editorial spread layouts demonstrating rhythm and contrast in large-scale headlines.',
+        applyLabel: 'Open Type Specimen ↗',
+        applyHint: 'Applied on digital specimen showcase',
+        applyUrl: '',
+        isInternalPage: false
+      },
+      {
+        index: '03',
+        title: 'Synthetix Design System',
+        category: 'UI/UX',
+        publishDate: '19 Nov 2025',
+        hasSecondSlide: true,
+        collaborators: ['SU', 'NF', 'AL'],
+        software: ['Fg', 'Ae'],
+        summary: 'Responsive creative studio web platform and dark-mode component token library.',
+        description: 'Designed an end-to-end dark-mode design system in Figma with 80+ interactive components, typographic scale tokens, responsive breakpoint grids, and micro-interaction specs handed off directly to front-end engineering.',
+        applyLabel: 'Visit Live Interface ↗',
+        applyHint: 'Applied on Synthetix web platform',
+        applyUrl: '',
+        isInternalPage: false
+      },
+      {
+        index: '04',
+        title: 'Nocturne Key Visual',
+        category: 'DIGITAL ART',
+        publishDate: '28 Aug 2026',
+        hasSecondSlide: true,
+        collaborators: ['NL', 'AL'],
+        software: ['Ps', 'Ai', 'Ae'],
+        summary: 'Stylized character key visual, custom title lettering, and promotional cover artwork.',
+        description: 'Created promotional key visual artwork combining crisp cel-shaded illustration composition, custom title lettering, halftone texture overlays, and animated teaser assets tailored for a fanpage & community release.',
+        applyLabel: 'Open Fanpage Post ↗',
+        applyHint: 'Applied on Nocturne fanpage socials',
+        applyUrl: '',
+        isInternalPage: false
+      }
+    ];
+
+    const projectModal = document.getElementById('projectModal');
+    const worksGrid = document.getElementById('worksGrid');
+
+    function openWorkModal(w) {
+      document.getElementById('modalIndexTag').textContent = 'PROJECT // ' + w.index;
+      document.getElementById('modalPillTag').textContent = w.category;
+      document.getElementById('modalApplyHint').textContent = w.applyHint;
+      const applyBtn = document.getElementById('modalApplyBtn');
+      applyBtn.href = w.applyUrl;
+      applyBtn.querySelector('span').textContent = w.applyLabel;
+
+      if (w.isInternalPage) {
+        applyBtn.removeAttribute('target');
+        applyBtn.removeAttribute('rel');
+      } else {
+        applyBtn.setAttribute('target', '_blank');
+        applyBtn.setAttribute('rel', 'noopener noreferrer');
+      }
+
+      const b = document.getElementById('projectModalBody');
+      b.replaceChildren();
+      const heroSlot = el('div', 'image-drop-slot slot-crosshair w-full aspect-[16/9] border border-dashed border-white/25 p-4 flex flex-col justify-between');
+      heroSlot.append(
+        el('span', 'font-mono-tech text-[10px] text-white/50', 'MAIN VISUAL // PROJECT-' + w.index),
+        el('span', 'font-mono-tech text-xs text-white/60 text-center', '[ Full Resolution Preview Placeholder ]'),
+        el('span', 'font-mono-tech text-[9px] text-white/35 text-right', '16:9 CASE STUDY')
+      );
+      const headerRow = el('div', 'flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-[#2E2E2E]');
+      headerRow.append(el('h3', 'text-xl sm:text-3xl font-semibold text-[#F4F4F0]', w.title), el('span', 'font-mono-tech text-[11px] sm:text-xs text-[#72FA7A]', 'PUBLISHED // ' + w.publishDate));
+      const metaGrid = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-4 py-3 border-b border-[#2E2E2E]');
+      const collabBox = el('div', 'space-y-1.5');
+      collabBox.appendChild(el('div', 'font-mono-tech text-[10px] uppercase tracking-wider text-[#8E8E93]', 'COLLABORATORS'));
+      const collabIcons = el('div', 'flex flex-wrap gap-1.5');
+      w.collaborators.forEach((c) => collabIcons.appendChild(el('span', 'w-8 h-8 rounded-full bg-[#252525] border border-[#72FA7A]/60 font-mono-tech text-[10px] font-bold text-[#F4F4F0] flex items-center justify-center', c)));
+      collabBox.appendChild(collabIcons);
+      const swBox = el('div', 'space-y-1.5');
+      swBox.appendChild(el('div', 'font-mono-tech text-[10px] uppercase tracking-wider text-[#8E8E93]', 'SOFTWARE USED'));
+      const swIcons = el('div', 'flex flex-wrap gap-1.5');
+      w.software.forEach((s) => swIcons.appendChild(el('span', 'topo-surface w-8 h-8 rounded bg-[#2859FF] font-mono-tech text-[10px] font-bold text-[#F4F4F0] flex items-center justify-center', s)));
+      swBox.appendChild(swIcons);
+      metaGrid.append(collabBox, swBox);
+      b.append(heroSlot, headerRow, metaGrid, el('p', 'text-xs sm:text-sm text-[#CCCCCC] leading-relaxed', w.description));
+      animateOpenModal(projectModal);
+    }
+
+    function renderWorks(cat) {
+      worksGrid.replaceChildren();
+      (cat === 'ALL' ? PORTFOLIO_WORKS : PORTFOLIO_WORKS.filter((w) => w.category === cat)).forEach((w, idx) => {
+        const card = el('article', 'work-card-enter group border-r border-b border-[#2E2E2E] p-4 sm:p-7 flex flex-col justify-between bg-[#1E1E1E] hover:bg-[#252525] transition-colors cursor-pointer');
+        card.style.animationDelay = (idx * 65) + 'ms';
+        const inner = el('div', 'relative z-10 flex flex-col justify-between h-full');
+        const top = el('div', 'flex justify-between items-center mb-3.5 sm:mb-4');
+        top.append(el('span', 'font-mono-tech text-[10px] sm:text-xs text-[#8E8E93]', 'WORK // ' + w.index), el('span', 'topo-surface topo-surface-dark px-2.5 py-0.5 rounded-full bg-[#72FA7A] text-[#111] font-mono-tech text-[9px] sm:text-[10px] font-bold', w.category));
+        const viewport = el('div', 'relative w-full aspect-[16/10] overflow-hidden border border-dashed border-white/20 mb-3.5 sm:mb-4');
+        const track = el('div', 'work-slide-track' + (w.hasSecondSlide ? ' has-second-slide' : ''));
+        const slide1 = el('div', 'image-drop-slot slot-crosshair w-1/2 h-full p-3 flex flex-col justify-between shrink-0');
+        slide1.append(el('span', 'font-mono-tech text-[9px] sm:text-[10px] text-white/45', 'SLIDE 01 // PROJECT-' + w.index), el('span', 'font-mono-tech text-[9px] sm:text-[10px] text-white/35 text-center', '[ Primary Artwork Placeholder ]'), el('span', 'font-mono-tech text-[8px] sm:text-[9px] text-[#72FA7A]/70 text-right', 'HOVER TO SLIDE →'));
+        const slide2 = el('div', 'image-drop-slot slot-crosshair w-1/2 h-full p-3 flex flex-col justify-between bg-[#161B2E] shrink-0');
+        slide2.append(el('span', 'font-mono-tech text-[9px] sm:text-[10px] text-[#72FA7A]', 'SLIDE 02 // PROJECT-' + w.index), el('span', 'font-mono-tech text-[9px] sm:text-[10px] text-white/55 text-center', '[ Empty Slide 2 Placeholder ]'), el('span', 'font-mono-tech text-[8px] sm:text-[9px] text-white/40 text-right', 'CLICK FOR DETAILS'));
+        track.append(slide1, slide2); viewport.appendChild(track);
+        inner.append(top, viewport, el('h3', 'text-lg sm:text-xl font-semibold group-hover:text-[#72FA7A]', w.title), el('p', 'text-xs sm:text-sm text-[#8E8E93] mt-1', w.summary));
+        card.appendChild(inner);
+        card.addEventListener('click', () => {
+          card.classList.remove('work-card-clicked'); void card.offsetWidth; card.classList.add('work-card-clicked');
+          setTimeout(() => openWorkModal(w), 110);
+        });
+        worksGrid.appendChild(card);
+      });
+    }
+    document.querySelectorAll('.work-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.work-filter-btn').forEach((b) => { b.className = 'work-filter-btn px-3 sm:px-3.5 py-1.5 rounded-full font-mono-tech text-[10px] sm:text-xs font-medium bg-[#252525] text-[#8E8E93] border border-[#2E2E2E] cursor-pointer'; });
+        btn.className = 'work-filter-btn px-3 sm:px-3.5 py-1.5 rounded-full font-mono-tech text-[10px] sm:text-xs font-semibold bg-[#72FA7A] text-[#111] cursor-pointer';
+        renderWorks(btn.getAttribute('data-work-filter'));
+      });
+    });
+    document.getElementById('closeProjectModal').addEventListener('click', () => animateCloseModal(projectModal));
+    document.getElementById('projectModalBackdrop').addEventListener('click', () => animateCloseModal(projectModal));
+
+    // VISUAL NOVEL CHAT
+    const VN_NODES = {
+      root: { title: 'DIALOGUE BRANCH // ROOT MENU', choices: [{ label: '1. Contact', text: 'I want to reach out directly!', reply: 'Pick a platform below and press SEND:', next: 'contact' }, { label: '2. FAQ Commission', text: 'I have commission questions.', reply: 'Currently UNAVAILABLE, but here are common FAQs:', next: 'faq' }, { label: '3. Just Chatting', text: 'Just saying hi!', reply: 'Ayo! What do you want to chat about?', next: 'chat' }] },
+      contact: { title: 'BRANCH 01 // CONTACT PLATFORMS', choices: [{ label: 'Email · alarathan@gmail.com', text: 'Reach via Email!', reply: 'Opening mail client...', url: 'mailto:alarathan@gmail.com', next: 'contact' }, { label: 'Instagram · @than4lara', text: 'DM on Instagram!', reply: 'Opening Instagram...', url: 'https://instagram.com/than4lara', ext: true, next: 'contact' }, { label: 'X / Twitter · @than4lara', text: 'Chat on X!', reply: 'Opening X...', url: 'https://x.com/than4lara', ext: true, next: 'contact' }, { label: '← Back', text: 'Back to menu.', reply: 'Alright!', next: 'root' }] },
+      faq: { title: 'BRANCH 02 // FAQ', choices: [{ label: 'Rates', text: 'How does pricing work?', reply: 'Logo systems $120+, Key Visuals $90+, Brand/UI custom quoted.', next: 'faq' }, { label: 'Turnaround', text: 'How long does it take?', reply: 'Posters 4-7 days, full identity/UI 2-3 weeks.', next: 'faq' }, { label: '← Back', text: 'Back to menu.', reply: 'Alright!', next: 'root' }] },
+      chat: { title: 'BRANCH 03 // JUST CHATTING', choices: [{ label: 'Design Stack', text: 'What tools do you use most?', reply: 'Illustrator, Figma, Photoshop, InDesign, Glyphs 3 & After Effects!', next: 'chat' }, { label: 'Music', text: 'Any music recs?', reply: 'Check the spinning CD deck & playlists in Profile above!', next: 'chat' }, { label: '← Back', text: 'Back to menu.', reply: 'Alright!', next: 'root' }] },
+      gift: { title: 'GIFT MENU // PICK A GIFT', choices: [{ label: '💐 Bouquet', text: '*Hands you a bouquet of flowers*', reply: 'E-eh?! Flowers for me...? Makasih banyak, lucu banget! (〃ω〃)', giftLabel: 'Bouquet', next: 'root' }, { label: '☕ Iced Coffee', text: '*Gives you a cold iced coffee*', reply: 'Pas banget lagi begadang ngerjain grid, makasih yaa!', giftLabel: 'Iced Coffee', next: 'root' }, { label: '🎀 Phone Strap', text: '*Hands you a retro phone strap*', reply: 'Lucu banget charm-nya!! Langsung aku pasang deh!', giftLabel: 'Phone Strap', next: 'root' }, { label: '← Back', text: 'Maybe later.', reply: 'Alright, no worries!', next: 'root' }] }
+    };
+    const vnChat = document.getElementById('vnChatMessages');
+    const vnChoices = document.getElementById('vnDialogueChoices');
+    const vnInput = document.getElementById('vnTypingInput');
+    const vnPlusBtn = document.getElementById('vnPlusBtn');
+    const vnPlusMenu = document.getElementById('vnPlusMenu');
+    const vnSendBtn = document.getElementById('vnSendBtn');
+    const vnPortraitDefault = document.getElementById('vnPortraitDefault');
+    const vnPortraitGift = document.getElementById('vnPortraitGift');
+    const vnGiftPlaceholderLabel = document.getElementById('vnGiftPlaceholderLabel');
+    let picked = null, giftTimer = null;
+    function triggerGiftReaction(label) {
+      vnPortraitDefault.classList.add('hidden'); vnPortraitGift.classList.remove('hidden');
+      vnGiftPlaceholderLabel.textContent = '[ Gift Received: ' + label + ' ]';
+      clearTimeout(giftTimer);
+      giftTimer = setTimeout(() => { vnPortraitGift.classList.add('hidden'); vnPortraitDefault.classList.remove('hidden'); }, 3600);
+    }
+    function addBubble(who, text) {
+      const w = el('div', (who === 'owner' ? 'chat-bubble-owner' : 'chat-bubble-user') + ' flex flex-col ' + (who === 'owner' ? 'items-start' : 'items-end'));
+      w.appendChild(el('div', who === 'owner' ? 'max-w-[85%] rounded-none bg-[#252525] border border-[#2E2E2E] px-3 py-2 text-[11px] text-[#CCCCCC]' : 'max-w-[85%] rounded-none bg-[#2859FF] px-3 py-2 text-[11px] font-medium text-[#F4F4F0]', text));
+      vnChat.appendChild(w); vnChat.scrollTop = vnChat.scrollHeight;
+    }
+    function renderNode(k) {
+      const n = VN_NODES[k];
+      document.getElementById('vnBranchLabel').textContent = n.title;
+      vnChoices.replaceChildren(); picked = null; vnInput.value = '';
+      n.choices.forEach((c) => {
+        const b = el('button', 'px-2.5 sm:px-3 py-1.5 border border-[#2E2E2E] bg-[#141414] hover:border-[#72FA7A] font-mono-tech text-[10px] sm:text-[11px] cursor-pointer transition-all', c.label);
+        b.type = 'button';
+        b.addEventListener('click', () => {
+          picked = c; vnInput.value = c.text;
+          vnChoices.querySelectorAll('button').forEach((x) => x.classList.remove('vn-choice-active', 'vn-choice-pop'));
+          void b.offsetWidth; b.classList.add('vn-choice-active', 'vn-choice-pop');
+        });
+        vnChoices.appendChild(b);
+      });
+    }
+    function initChat() {
+      vnChat.replaceChildren();
+      addBubble('owner', 'Hey there! Welcome to my visual novel comms terminal.');
+      addBubble('owner', 'Pick a dialogue option below, or click + to send a gift!');
+      renderNode('root');
+    }
+    function closePlusMenu() { vnPlusMenu.classList.remove('is-showing'); vnPlusMenu.classList.add('hidden'); vnPlusBtn.classList.remove('is-open'); }
+    vnPlusBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!vnPlusMenu.classList.contains('is-showing')) { vnPlusMenu.classList.remove('hidden'); void vnPlusMenu.offsetWidth; vnPlusMenu.classList.add('is-showing'); vnPlusBtn.classList.add('is-open'); }
+      else { closePlusMenu(); }
+    });
+    document.getElementById('openGiftChoicesBtn').addEventListener('click', () => { closePlusMenu(); renderNode('gift'); showToast('Pick a gift to send!'); });
+    document.addEventListener('click', (e) => { if (!vnPlusMenu.contains(e.target) && e.target.id !== 'vnPlusBtn') closePlusMenu(); });
+    document.getElementById('vnSendForm').addEventListener('submit', (e) => {
+      e.preventDefault(); vnSendBtn.classList.remove('send-btn-fired'); void vnSendBtn.offsetWidth; vnSendBtn.classList.add('send-btn-fired');
+      if (!picked) { showToast('Pick a dialogue choice first!'); return; }
+      const c = picked; addBubble('user', c.text);
+      if (c.giftLabel) { triggerGiftReaction(c.giftLabel); showToast('Gift sent: ' + c.giftLabel + '!'); }
+      setTimeout(() => { addBubble('owner', c.reply); renderNode(c.next); }, 280);
+      if (c.url) setTimeout(() => { c.ext ? window.open(c.url, '_blank', 'noopener,noreferrer') : (window.location.href = c.url); }, 780);
+    });
+    document.getElementById('resetChatBtn').addEventListener('click', initChat);
+    const SEEN = ['Last seen just now · tweaking Bezier curves', 'Last seen 2m ago · brewing iced coffee', 'Last seen 5m ago · kerning display ligatures'];
+    let seenI = 0;
+    document.getElementById('lastSeenCycleBtn').addEventListener('click', () => { seenI = (seenI + 1) % SEEN.length; document.getElementById('lastSeenText').textContent = SEEN[seenI]; });
+
+    // SECTION OBSERVER
+    const order = ['hero', 'profile', 'works', 'contact'];
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          const id = en.target.getAttribute('data-section');
+          document.getElementById('activePageBadge').textContent = '0' + (order.indexOf(id) + 1) + '/04';
+          document.querySelectorAll('.side-nav-link span').forEach((s) => {
+            const match = s.parentElement.getAttribute('data-nav-target') === id;
+            s.classList.toggle('text-[#72FA7A]', match); s.classList.toggle('font-bold', match); s.classList.toggle('text-[#8E8E93]', !match);
+          });
+          document.querySelectorAll('.mobile-nav-link').forEach((a) => {
+            const match = a.getAttribute('data-nav-target') === id;
+            a.classList.toggle('bg-[#72FA7A]', match); a.classList.toggle('text-[#111]', match); a.classList.toggle('text-[#8E8E93]', !match);
+          });
+        }
+      });
+    }, { rootMargin: '-30% 0px -45% 0px', threshold: 0.05 });
+    document.querySelectorAll('[data-section]').forEach((s) => obs.observe(s));
+
+    // CURSOR & RIPPLE
+    const cf = document.getElementById('cursorFollower');
+    const cl = document.getElementById('cursorLabel');
+    let mx = -100, my = -100, cx = -100, cy = -100;
+    window.addEventListener('mousemove', (e) => {
+      mx = e.clientX; my = e.clientY;
+      const t = e.target.closest('[data-cursor]');
+      if (t && cf) { cl.textContent = t.getAttribute('data-cursor'); cl.style.opacity = '1'; cf.style.width = '58px'; cf.style.height = '58px'; cf.style.backgroundColor = '#72FA7A'; }
+      else if (cf) { cl.style.opacity = '0'; cf.style.width = '24px'; cf.style.height = '24px'; cf.style.backgroundColor = 'rgba(114,250,122,0.06)'; }
+    }, { passive: true });
+    window.addEventListener('pointerdown', (e) => {
+      const rp = document.createElement('span'); rp.className = 'click-ripple-circle';
+      rp.style.left = e.clientX + 'px'; rp.style.top = e.clientY + 'px';
+      document.body.appendChild(rp); rp.addEventListener('animationend', () => rp.remove());
+    });
+    function animCur() {
+      cx += (mx - cx) * 0.16; cy += (my - cy) * 0.16;
+      if (cf) cf.style.transform = 'translate3d(' + (cx - cf.offsetWidth/2).toFixed(1) + 'px,' + (cy - cf.offsetHeight/2).toFixed(1) + 'px,0)';
+      requestAnimationFrame(animCur);
+    }
+
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { animateCloseModal(cvModal); animateCloseModal(projectModal); } });
+
+    function runLoadingScreen(onDone) {
+      const overlay = document.getElementById('loadingOverlay');
+      const fill = document.getElementById('loadingMeterFill');
+      const pct = document.getElementById('loadingPercent');
+      if (!overlay || !fill || !pct) { if (onDone) onDone(); return; }
+      let val = 0;
+      const timer = setInterval(() => {
+        val = Math.min(100, val + Math.floor(Math.random() * 14) + 6);
+        fill.style.width = val + '%'; pct.textContent = String(val).padStart(2, '0') + '%';
+        if (val >= 100) { clearInterval(timer); setTimeout(() => { overlay.classList.add('is-done'); if (onDone) onDone(); }, 220); }
+      }, 55);
+    }
+
+    window.onload = function () {
+      resizeHeroCanvas(); buildRuler(); updateRuler(); updateClock(); setInterval(updateClock, 1000);
+      renderHeroPills(); buildMarquee(); pickTrack(); renderWorks('ALL'); initChat();
+      runLoadingScreen(() => { playYearCountdown(); });
+      requestAnimationFrame(drawHeroSwirl); requestAnimationFrame(animCur); requestAnimationFrame(spinLoop);
+    };
+  </script>
+</body>
+</html>

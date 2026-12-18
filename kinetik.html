@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parangga Display Typeface — Download</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Geist+Pixel&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-charcoal: #1e1e1e;
+      --bg-surface: #252525;
+      --bg-deep: #171717;
+      --grid-line: #2e2e2e;
+      --text-white: #f4f4f0;
+      --text-muted: #8e8e93;
+      --neon-mint: #72fa7a;
+      --electric-blue: #2859ff;
+    }
+
+        @font-face {
+      font-family: Instrumen Serif; /* set name */
+      src: url(InstrumentSerif-Italic.ttf); /* url of the font */
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-charcoal);
+      color: var(--text-white);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+    .font-serif-editorial { font-family: 'Instrumen Serif', Georgia, serif; }
+    .font-pixel-display { font-family: 'Geist Pixel', monospace; letter-spacing: -0.06em; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+
+    .image-drop-slot {
+      position: relative;
+      background-color: #181818;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 20px 20px;
+      transition: border-color 0.28s ease, background-color 0.28s ease;
+    }
+    .image-drop-slot:hover {
+      background-color: #141414;
+      border-color: rgba(114, 250, 122, 0.65);
+    }
+    .slot-crosshair::before,
+    .slot-crosshair::after {
+      content: '';
+      position: absolute;
+      background: rgba(255, 255, 255, 0.2);
+      pointer-events: none;
+    }
+    .slot-crosshair::before { width: 14px; height: 1px; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .slot-crosshair::after { width: 1px; height: 14px; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+    .topo-surface {
+      position: relative;
+      overflow: hidden;
+    }
+    .topo-surface::before {
+      content: '';
+      position: absolute;
+      inset: -35%;
+      pointer-events: none;
+      opacity: 0.14;
+      background-image: url("data:image/svg+xml,%3Csvg width='320' height='320' viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23111111' stroke-linecap='round'%3E%3Cpath d='M-20 32 C 45 4, 98 68, 162 28 S 275 8, 340 42' stroke-width='1.1'/%3E%3Cpath d='M-20 96 C 52 40, 126 118, 188 74 S 274 48, 340 90' stroke-width='1.2'/%3E%3Cpath d='M-20 164 C 62 102, 116 174, 194 128 S 266 96, 340 146' stroke-width='1.15'/%3E%3Cpath d='M-20 232 C 36 164, 134 226, 208 180 S 288 156, 340 202' stroke-width='1.05'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 320px 320px;
+    }
+  </style>
+</head>
+<body class="bg-[#1E1E1E] text-[#F4F4F0] antialiased selection:bg-[#72FA7A] selection:text-[#111111]">
+
+  <!-- Global Status Toast -->
+  <div id="statusToast" role="status" aria-live="polite" class="fixed top-5 left-1/2 -translate-x-1/2 -translate-y-12 opacity-0 pointer-events-none z-50 transition-all duration-300 flex items-center gap-2.5 bg-[#72FA7A] text-[#111111] px-4 py-2 rounded-full font-mono-tech text-xs font-semibold shadow-2xl">
+    <span class="w-2 h-2 rounded-full bg-[#111111]"></span>
+    <span id="statusToastText">UPDATED!</span>
+  </div>
+
+  <!-- DEDICATED WORK CASE STUDY PAGE (BEHANCE-STYLE WIDE PRESENTATION) -->
+  <main class="min-h-screen w-full bg-[#1E1E1E] px-3 sm:px-6 lg:px-14 py-8 sm:py-14">
+    <div class="max-w-[1280px] mx-auto space-y-8 sm:space-y-12">
+      <!-- Top Bar: Back Button linking back to index.html#works -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#2E2E2E]">
+        <a href="index.html#works" class="inline-flex items-center gap-2 px-3.5 py-2 bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] hover:text-[#72FA7A] font-mono-tech text-xs uppercase cursor-pointer transition-colors">
+          <span>&larr;</span>
+          <span>Back to Home</span>
+        </a>
+        <div class="flex items-center gap-2 font-mono-tech text-[10px] sm:text-xs text-[#8E8E93]">
+          <span class="w-2 h-2 rounded-full bg-[#72FA7A]"></span>
+          <span>WORKS // PROJECT-01</span>
+        </div>
+      </div>
+
+      <!-- Header -->
+      <header class="border border-[#2E2E2E] bg-[#171717] p-5 sm:p-8 lg:p-10 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+          <div class="space-y-3 max-w-3xl">
+            <div class="flex flex-wrap items-center gap-2 font-mono-tech text-[11px] text-[#72FA7A] uppercase tracking-wider">
+              <span>PUBLISHED // 18 OCT 2026</span>
+              <span class="text-[#8E8E93]">&bull;</span>
+              <span class="text-[#8E8E93]">TYPEFACE</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F4F4F0] leading-[1.05]">
+              Parangga Display Typeface
+            </h1>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <span class="px-3 py-1 rounded-full bg-[#72FA7A] text-[#111111] font-mono-tech text-[10px] sm:text-xs font-bold uppercase">FREE</span>
+              <span class="px-3 py-1 rounded-full bg-[#252525] border border-[#2E2E2E] text-[#F4F4F0] font-mono-tech text-[10px] sm:text-xs font-medium">Typography</span>
+              <span class="px-3 py-1 rounded-full bg-[#252525] border border-[#2E2E2E] text-[#F4F4F0] font-mono-tech text-[10px] sm:text-xs font-medium">Display</span>
+              <span class="px-3 py-1 rounded-full bg-[#252525] border border-[#2E2E2E] text-[#F4F4F0] font-mono-tech text-[10px] sm:text-xs font-medium">Font</span>
+            </div>
+          </div>
+
+          <!-- Download Button -->
+          <div class="shrink-0 flex flex-col items-start lg:items-end gap-2">
+            <a
+              id="csDownloadBtn"
+              href="https://drive.google.com/drive/folders/1hwt-RrjpCFfVr6eLG1lF36cA1UWlzIhI?usp=drive_link"
+              download=""
+              class="topo-surface inline-flex items-center gap-2.5 px-5 py-3 bg-[#72FA7A] hover:bg-[#9effa3] text-[#111111] font-mono-tech text-xs font-bold uppercase tracking-wider transition-colors"
+            >
+              <svg class="relative z-10 w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span class="relative z-10">Download</span>
+            </a>
+            <span class="font-mono-tech text-[10px] text-[#8E8E93]">Click here to download (.ttf)</span>
+          </div>
+        </div>
+
+        <!-- Metadata Strip -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-6 border-t border-[#2E2E2E]">
+          <div class="space-y-2.5">
+            <div class="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#8E8E93]">AUTHOR &amp; COLLABORATORS</div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="inline-flex items-center gap-2.5 px-3 py-2 bg-[#252525] border border-[#2E2E2E]">
+                <span class="w-8 h-8 rounded-full font-mono-tech text-[11px] font-bold text-[#111111] flex items-center justify-center shrink-0 bg-[#72FA7A]">AL</span>
+                <div class="leading-tight">
+                  <div class="text-xs font-semibold text-[#F4F4F0]">Alfath Lare Sae</div>
+                  <div class="font-mono-tech text-[9px] text-[#8E8E93] uppercase">Concept &amp; design</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#8E8E93]">SOFTWARE USED</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex items-center gap-2 px-3 py-2 bg-[#252525] border border-[#2E2E2E]">
+                <span class="w-7 h-7 rounded font-mono-tech text-[11px] font-bold flex items-center justify-center shrink-0 bg-[#2859FF] text-[#F4F4F0]">Ai</span>
+                <span class="text-xs font-medium text-[#F4F4F0]">Illustrator</span>
+              </div>
+              <div class="inline-flex items-center gap-2 px-3 py-2 bg-[#252525] border border-[#2E2E2E]">
+                <span class="w-7 h-7 rounded font-mono-tech text-[11px] font-bold flex items-center justify-center shrink-0 bg-[#2859FF] text-[#F4F4F0]">f</span>
+                <span class="text-xs font-medium text-[#F4F4F0]">Fontforge</span>
+              </div>
+              <div class="inline-flex items-center gap-2 px-3 py-2 bg-[#252525] border border-[#2E2E2E]">
+                <span class="w-7 h-7 rounded font-mono-tech text-[11px] font-bold flex items-center justify-center shrink-0 bg-[#252525] border border-[#2E2E2E] text-[#F4F4F0]">F</span>
+                <span class="text-xs font-medium text-[#F4F4F0]">FontLab 9</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Body -->
+      <section class="space-y-8 sm:space-y-10">
+        <div class="border border-[#2E2E2E] bg-[#1A1A1A] p-5 sm:p-8 space-y-3">
+          <div class="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#72FA7A]">01 // PROJECT OVERVIEW &amp; DESCRIPTION</div>
+          <p class="text-sm sm:text-base text-[#E2E2DF] leading-relaxed max-w-4xl">
+          PARANGGA is a decorative typeface inspired by the traditional Batik Parang Solo motif, incorporating its distinctive diagonal patterns and curves into slender, ornamental, and dynamic letterforms.
+          </p>
+        </div>
+
+        <div class="space-y-4 sm:space-y-6">
+          <div class="flex items-center justify-between border-b border-[#2E2E2E] pb-3">
+            <span class="font-mono-tech text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#8E8E93]">02 // PRESENTATION</span>
+            <span class="font-mono-tech text-[10px] sm:text-xs text-[#72FA7A]">-</span>
+          </div>
+
+          <div class="flex flex-col gap-5 sm:gap-8">
+            <figure class="w-full border border-[#2E2E2E] bg-[#141414] overflow-hidden">
+              <div class="image-drop-slot slot-crosshair w-full aspect-[16/9] p-5 sm:p-8 flex flex-col justify-between">
+                <span class="font-mono-tech text-[10px] sm:text-xs text-[#72FA7A] uppercase">PLATE 01 // WIDE PRESENTATION</span>
+                <span class="font-mono-tech text-xs sm:text-sm text-white/60 text-center">[ NO IMAGE ]</span>
+                <span class="font-mono-tech text-[10px] text-white/40 text-right uppercase"> FULL-WIDTH</span>
+              </div>
+              <figcaption class="px-4 sm:px-6 py-3 bg-[#171717] border-t border-[#2E2E2E] font-mono-tech text-[11px] text-[#8E8E93]">01</figcaption>
+            </figure>
+
+            <figure class="w-full border border-[#2E2E2E] bg-[#141414] overflow-hidden">
+              <div class="image-drop-slot slot-crosshair w-full aspect-[16/9] p-5 sm:p-8 flex flex-col justify-between">
+                <span class="font-mono-tech text-[10px] sm:text-xs text-[#72FA7A] uppercase">PLATE 02 // WIDE PRESENTATION</span>
+                <span class="font-mono-tech text-xs sm:text-sm text-white/60 text-center">[ NO IMAGE ]</span>
+                <span class="font-mono-tech text-[10px] text-white/40 text-right uppercase"> FULL-WIDTH</span>
+              </div>
+              <figcaption class="px-4 sm:px-6 py-3 bg-[#171717] border-t border-[#2E2E2E] font-mono-tech text-[11px] text-[#8E8E93]">02</figcaption>
+            </figure>
+
+            <figure class="w-full border border-[#2E2E2E] bg-[#141414] overflow-hidden">
+              <div class="image-drop-slot slot-crosshair w-full aspect-[21/9] p-5 sm:p-8 flex flex-col justify-between">
+                <span class="font-mono-tech text-[10px] sm:text-xs text-[#72FA7A] uppercase">PLATE 03 // WIDE PRESENTATION</span>
+                <span class="font-mono-tech text-xs sm:text-sm text-white/60 text-center">[ NO IMAGE ]</span>
+                <span class="font-mono-tech text-[10px] text-white/40 text-right uppercase"> FULL-WIDTH</span>
+              </div>
+              <figcaption class="px-4 sm:px-6 py-3 bg-[#171717] border-t border-[#2E2E2E] font-mono-tech text-[11px] text-[#8E8E93]">03</figcaption>
+            </figure>
+
+            <figure class="w-full border border-[#2E2E2E] bg-[#141414] overflow-hidden">
+              <div class="image-drop-slot slot-crosshair w-full aspect-[16/9] p-5 sm:p-8 flex flex-col justify-between">
+                <span class="font-mono-tech text-[10px] sm:text-xs text-[#72FA7A] uppercase">PLATE 04 // WIDE PRESENTATION</span>
+                <span class="font-mono-tech text-xs sm:text-sm text-white/60 text-center">[ NO IMAGE ]</span>
+                <span class="font-mono-tech text-[10px] text-white/40 text-right uppercase"> FULL-WIDTH</span>
+              </div>
+              <figcaption class="px-4 sm:px-6 py-3 bg-[#171717] border-t border-[#2E2E2E] font-mono-tech text-[11px] text-[#8E8E93]">04</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const statusToast = document.getElementById('statusToast');
+    const statusToastText = document.getElementById('statusToastText');
+    let toastTimer = null;
+    function showToast(msg) {
+      statusToastText.textContent = msg;
+      statusToast.classList.remove('-translate-y-12', 'opacity-0');
+      statusToast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        statusToast.classList.add('-translate-y-12', 'opacity-0');
+        statusToast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2400);
+    }
+
+    document.getElementById('csDownloadBtn').addEventListener('click', (e) => {
+      const href = e.currentTarget.getAttribute('href') || '';
+      if (href.startsWith('#download-')) {
+        e.preventDefault();
+        showToast('Placeholder download link: ' + href);
+      }
+    });
+  </script>
+</body>
+</html>
