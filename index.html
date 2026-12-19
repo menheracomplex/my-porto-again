@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="icon" type="image/jpg" href="Untitled21_20260724101551.png">
+  <link rel="icon" type="image/jpg" href="Untitled21_20260724101551 - Copy.png">
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Geist+Pixel&display=swap"
     rel="stylesheet"
@@ -25,8 +25,8 @@
     }
 
     @font-face {
-      font-family: Instrumen Serif; /* set name */
-      src: url(InstrumentSerif-Italic.ttf); /* url of the font */
+      font-family: Instrumen Serif;
+      src: url(InstrumentSerif-Italic.ttf);
     }
 
     * { box-sizing: border-box; }
@@ -52,7 +52,7 @@
       overflow-x: hidden;
     }
 
-    .font-serif-editorial { font-family: 'Instrumen Serif', Georgia, serif; /* letter-spacing: 0.03em; */  }
+    .font-serif-editorial { font-family: 'Instrumen Serif', Georgia, serif; }
     .font-pixel-display { font-family: 'Geist Pixel', monospace; letter-spacing: -0.06em; }
     .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
 
@@ -395,12 +395,6 @@
     .chat-bubble-owner { animation: chatBubbleOwnerIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .chat-bubble-user { animation: chatBubbleUserIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    @keyframes vnLineRefresh {
-      0% { opacity: 0; transform: translateY(6px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-    .vn-line-refresh { animation: vnLineRefresh 0.28s ease-out forwards; }
-
     @keyframes vnChoiceSelectPop {
       0% { transform: scale(1); }
       45% { transform: scale(0.92); background-color: var(--neon-mint); color: #111; }
@@ -464,18 +458,6 @@
       visibility: hidden !important;
       opacity: 0 !important;
       pointer-events: none !important;
-      position: fixed;
-      inset: 0;
-      z-index: 99999;
-      background-color: #141414;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
-    }
-    #loadingOverlay.is-done {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
     }
 
     @keyframes workCardSwapIn {
@@ -486,55 +468,20 @@
       opacity: 0;
       animation: workCardSwapIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+
+    /* Background tipis khusus di bagian teks placeholder (tanpa shadow & tanpa menutup seluruh foto) */
+    .image-drop-slot > .relative.z-10 span,
+    .image-drop-slot > .relative.z-10 p {
+      text-shadow: none;
+      background-color: rgba(12, 12, 14, 0.37);
+      padding: 2px 6px;
+      border-radius: 2px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
   </style>
 </head>
 <body class="bg-[#1E1E1E] text-[#F4F4F0] antialiased selection:bg-[#72FA7A] selection:text-[#111111] pr-0 md:pr-14">
-
-  <!-- LOADING SCREEN (Disabled via CSS) -->
-  <div id="loadingOverlay" aria-label="Loading portfolio">
-    <div class="w-full grid grid-cols-2 md:grid-cols-4 border-b border-[#2E2E2E] shrink-0">
-      <div class="p-4 sm:p-6 border-r border-[#2E2E2E] flex items-center gap-2 font-mono-tech text-[10px] sm:text-xs text-[#72FA7A] uppercase tracking-widest">
-        <span class="w-2 h-2 rounded-full bg-[#72FA7A] animate-pulse"></span>
-        <span>FATHANISTY // 2026</span>
-      </div>
-      <div class="hidden md:flex p-6 border-r border-[#2E2E2E] items-center font-mono-tech text-[10px] text-[#8E8E93] uppercase tracking-[0.2em]">
-        GRID // 04x03
-      </div>
-      <div class="hidden md:flex p-6 border-r border-[#2E2E2E] items-center justify-end font-mono-tech text-[10px] text-[#8E8E93] uppercase tracking-[0.2em]">
-        GMT+7 // SYSTEM
-      </div>
-      <div class="p-4 sm:p-6 flex items-center justify-end font-mono-tech text-[10px] sm:text-xs text-[#8E8E93] uppercase tracking-widest">
-        INITIALIZING
-      </div>
-    </div>
-
-    <div class="w-full flex-1 grid grid-cols-2 md:grid-cols-4">
-      <div class="col-span-2 md:col-span-3 md:border-r border-[#2E2E2E] p-6 sm:p-10 lg:p-14 flex flex-col justify-end">
-        <h1 class="font-pixel-display text-[13vw] sm:text-[10vw] lg:text-[7.5vw] leading-[0.88] text-[#F4F4F0] tracking-tight select-none">
-          NOW<br />LOADING...
-        </h1>
-      </div>
-      <div class="col-span-2 md:col-span-1 border-t md:border-t-0 border-[#2E2E2E] p-6 sm:p-10 lg:p-14 flex flex-col justify-between items-end text-right">
-        <span class="hidden md:block font-mono-tech text-[10px] text-white/35 uppercase tracking-widest">
-          STATUS // OPTIMIZING
-        </span>
-        <div class="mt-auto">
-          <div class="font-mono-tech text-[10px] text-[#8E8E93] uppercase tracking-widest mb-1">PROGRESS</div>
-          <div id="loadingPercent" class="font-mono-tech text-5xl sm:text-6xl lg:text-7xl font-bold text-[#72FA7A] leading-none">00%</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="relative w-full h-8 sm:h-10 bg-[#1A1A1A] border-t border-[#2E2E2E] overflow-hidden shrink-0">
-      <div id="loadingMeterFill" class="h-full bg-[#2859FF]/55 border-r-2 border-[#72FA7A] transition-[width] duration-75" style="width: 0%;"></div>
-      <div class="absolute inset-0 grid grid-cols-4 pointer-events-none">
-        <div class="border-r border-[#2E2E2E] flex justify-evenly"><span class="w-[1px] h-full bg-white/10"></span><span class="w-[1px] h-full bg-white/10"></span></div>
-        <div class="border-r border-[#2E2E2E] flex justify-evenly"><span class="w-[1px] h-full bg-white/10"></span><span class="w-[1px] h-full bg-white/10"></span></div>
-        <div class="border-r border-[#2E2E2E] flex justify-evenly"><span class="w-[1px] h-full bg-white/10"></span><span class="w-[1px] h-full bg-white/10"></span></div>
-        <div class="flex justify-evenly"><span class="w-[1px] h-full bg-white/10"></span><span class="w-[1px] h-full bg-white/10"></span></div>
-      </div>
-    </div>
-  </div>
 
   <!-- Magnetic Cursor Follower -->
   <div id="cursorFollower" aria-hidden="true" class="custom-cursor-ring hidden lg:flex items-center justify-center w-6 h-6 rounded-full border border-[#72FA7A]/70 bg-[#72FA7A]/5">
@@ -586,10 +533,9 @@
 
     <div class="relative z-10 w-full max-w-[1440px] mx-auto min-h-[calc(100vh-2rem)] sm:min-h-[calc(100vh-4rem)] border border-[#2E2E2E]/90 grid grid-cols-2 md:grid-cols-4 grid-rows-[auto_1fr_auto_auto] bg-[#1E1E1E]/25 backdrop-blur-[2px]">
       <div class="col-span-1 border-r border-b border-[#2E2E2E]/90 p-0 flex items-start justify-start relative">
-        <!-- HERO AVATAR -->
         <a href="#profile" data-slot="hero-avatar" data-cursor="PROFILE" data-parallax="8" class="image-drop-slot slot-crosshair w-16 h-16 sm:w-28 sm:h-28 md:w-32 md:h-32 border-r border-b border-dashed border-white/25 overflow-hidden relative flex flex-col justify-between group cursor-pointer shrink-0">
           <img src="Untitled21_20260724101551.png" alt="Host Avatar" class="absolute inset-0 w-full h-full object-cover z-0" onerror="this.style.display='none'" />
-          <div class="relative z-10 p-1.5 sm:p-2 w-full h-full flex flex-col justify-between bg-black/20">
+          <div class="relative z-10 p-1.5 sm:p-2 w-full h-full flex flex-col justify-between">
             <span class="font-mono-tech text-[7px] sm:text-[9px] tracking-wider text-white/80 uppercase drop-shadow">HOST-AVATAR</span>
             <span class="font-mono-tech text-[7px] sm:text-[9px] tracking-wider text-white/75 uppercase self-end group-hover:text-[#72FA7A] drop-shadow">1:1</span>
           </div>
@@ -599,7 +545,7 @@
             <span class="relative z-10 w-1.5 h-1.5 rounded-full bg-[#72FA7A] animate-pulse"></span><span class="relative z-10">BETA</span>
           </span>
           <div id="nightOwlNotice" class="hidden relative bg-[#252525]/90 border border-[#2859FF] px-2 py-1 sm:px-2.5 sm:py-1.5 text-[9px] sm:text-[11px] leading-snug text-[#F4F4F0] shadow-lg max-w-[140px] sm:max-w-[175px]">
-            <span class="block font-mono-tech text-[8px] sm:text-[9px] uppercase tracking-wider text-[#72FA7A] mb-0.5">NIGHT MODE // GMT+7</span>
+            <span class="block font-mono-tech text-[8px] sm:text-[9px] uppercase tracking-wider text-[#72FA7A] mb-0.5"></span>
             <span>&ldquo;FYI, I'm more active at night~&rdquo;</span>
           </div>
         </div>
@@ -735,7 +681,6 @@
                     <span>&hearts;</span><span id="portraitClickCounter">00</span>
                   </div>
 
-                  <!-- GANTI src="placeholder-portrait-1.png" -->
                   <div id="portraitStage1" data-slot="profile-portrait-stage-1" class="image-drop-slot slot-crosshair relative w-full h-full border border-dashed border-white/25 overflow-hidden">
                     <img src="" alt="Portrait Stage 1" class="absolute inset-0 w-full h-full object-cover z-0" onerror="this.style.display='none'" />
                     <div class="relative z-10 w-full h-full p-3 flex flex-col justify-between">
@@ -748,7 +693,6 @@
                     </div>
                   </div>
 
-                  <!-- GANTI src="placeholder-portrait-2.png" -->
                   <div id="portraitStage2" data-slot="profile-portrait-stage-2" class="hidden image-drop-slot slot-crosshair relative w-full h-full border border-dashed border-[#2859FF] bg-[#161B2E] overflow-hidden">
                     <img src="placeholder-portrait-2.png" alt="Portrait Stage 2" class="absolute inset-0 w-full h-full object-cover z-0" onerror="this.style.display='none'" />
                     <div class="relative z-10 w-full h-full p-3 flex flex-col justify-between">
@@ -761,7 +705,6 @@
                     </div>
                   </div>
 
-                  <!-- GANTI src="placeholder-portrait-3.png" -->
                   <div id="portraitStage3" data-slot="profile-portrait-stage-3" class="hidden image-drop-slot slot-crosshair relative w-full h-full border border-dashed border-rose-400 bg-[#26161C] overflow-hidden">
                     <img src="placeholder-portrait-3.png" alt="Portrait Stage 3" class="absolute inset-0 w-full h-full object-cover z-0" onerror="this.style.display='none'" />
                     <div class="relative z-10 w-full h-full p-3 flex flex-col justify-between">
@@ -774,7 +717,6 @@
                     </div>
                   </div>
 
-                  <!-- GANTI src="placeholder-portrait-paint.png" -->
                   <div id="portraitStagePaint" data-slot="profile-portrait-paint" class="hidden image-drop-slot slot-crosshair relative w-full h-full border border-dashed border-[#72FA7A] bg-[#14261c] overflow-hidden">
                     <img src="placeholder-portrait-paint.png" alt="Portrait Paint" class="absolute inset-0 w-full h-full object-cover z-0" onerror="this.style.display='none'" />
                     <div class="relative z-10 w-full h-full p-3 flex flex-col justify-between">
@@ -799,7 +741,6 @@
                 <span class="font-mono-tech text-[8px] text-white/40 uppercase shrink-0">VOL 88%</span>
               </div>
 
-              <!-- GANTI src="placeholder-strap.png" -->
               <div id="phoneStrapContainer" class="hidden sm:flex absolute -bottom-16 -right-1 z-30 flex-col items-center pointer-events-auto cursor-grab" title="Move cursor across charm to swing it!">
                 <div id="phoneStrapRig" class="flex flex-col items-center">
                   <span class="w-1 h-5 bg-[#72FA7A]"></span>
@@ -835,10 +776,10 @@
                 <span class="relative z-10">Graphic Designer &amp; Visual Branding Specialist</span>
               </div>
               <h3 class="text-xl sm:text-3xl font-medium tracking-tight leading-[1.18] text-[#F4F4F0]">
-                Merging strict <span class="font-serif-editorial italic text-2xl sm:text-4xl text-[#72FA7A]">Swiss grid precision</span> with experimental typography and tactile digital interfaces.
+                Just me, <span class="font-serif-editorial italic text-2xl sm:text-4xl text-[#72FA7A]">my everlasting overthinking</span> <br> and too many tabs open.
               </h3>
               <p class="text-xs sm:text-sm text-[#8E8E93] leading-relaxed">
-                I&apos;m Than, also known as <strong class="text-[#F4F4F0] font-semibold">fathanisty</strong>, a multidisciplinary graphic designer focused on brand identity systems, expressive custom lettering, editorial layouts, and interactive UI/UX design for creative studios and cultural projects.
+                I&apos;m Than, also known as <strong class="text-[#F4F4F0] font-semibold">fathanisty</strong>, a graphic designer with experience in editorial design, layout, logo design, and visual branding. Currently focusing on the VTuber industry, I enjoy exploring different creative fields, experimenting with ideas, and continuously learning new things along the way.
               </p>
             </div>
           </div>
@@ -1000,6 +941,7 @@
         </div>
       </div>
 
+      <!-- LOGO MARQUEE (Langsung di HTML — gampang ubah src, p-*, scale-*, object-*) -->
       <div class="relative border-x border-b border-[#2E2E2E] bg-[#171717]">
         <div class="relative z-10 px-4 sm:px-5 py-3 border-b border-[#2E2E2E] flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
@@ -1009,7 +951,26 @@
           <span id="marqueeStatusHint" class="font-mono-tech text-[10px] sm:text-[11px] text-[#8E8E93]">Hover or tap any logo to inspect notes</span>
         </div>
         <div id="logoMarqueeWrapper" class="relative z-10 logo-marquee-wrapper w-full overflow-hidden py-4 sm:py-5">
-          <div id="logoMarqueeTrack" class="logo-marquee-track items-center"></div>
+          <div id="logoMarqueeTrack" class="logo-marquee-track items-center">
+            <button type="button" data-partner="0" class="marquee-logo-btn relative mx-2 sm:mx-2.5 w-[160px] sm:w-[200px] h-[64px] sm:h-[72px] bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] flex items-center justify-center shrink-0 overflow-hidden">
+              <img src="Virtunix.png" alt="Virtunix" class="w-full h-full object-contain p-4 scale-90" onerror="this.style.display='none'" />
+            </button>
+            <button type="button" data-partner="1" class="marquee-logo-btn relative mx-2 sm:mx-2.5 w-[160px] sm:w-[200px] h-[64px] sm:h-[72px] bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] flex items-center justify-center shrink-0 overflow-hidden">
+              <img src="Eternoia.png" alt="Eternoia" class="w-full h-full object-contain p-1 scale-120" onerror="this.style.display='none'" />
+            </button>
+            <button type="button" data-partner="2" class="marquee-logo-btn relative mx-2 sm:mx-2.5 w-[160px] sm:w-[200px] h-[64px] sm:h-[72px] bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] flex items-center justify-center shrink-0 overflow-hidden">
+              <img src="fania-anelia.png" alt="fania-anelia" class="w-full h-full object-contain p-2 scale-90" onerror="this.style.display='none'" />
+            </button>
+            <button type="button" data-partner="3" class="marquee-logo-btn relative mx-2 sm:mx-2.5 w-[160px] sm:w-[200px] h-[64px] sm:h-[72px] bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] flex items-center justify-center shrink-0 overflow-hidden">
+              TBA<img src="placeholder-logo-4.svg" alt="Partner 4" class="w-full h-full object-contain p-3 scale-100" onerror="this.style.display='none'" />
+            </button>
+            <button type="button" data-partner="4" class="marquee-logo-btn relative mx-2 sm:mx-2.5 w-[160px] sm:w-[200px] h-[64px] sm:h-[72px] bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] flex items-center justify-center shrink-0 overflow-hidden">
+              TBA<img src="placeholder-logo-5.svg" alt="Partner 5" class="w-full h-full object-contain p-3 scale-100" onerror="this.style.display='none'" />
+            </button>
+            <button type="button" data-partner="5" class="marquee-logo-btn relative mx-2 sm:mx-2.5 w-[160px] sm:w-[200px] h-[64px] sm:h-[72px] bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] flex items-center justify-center shrink-0 overflow-hidden">
+              TBA<img src="placeholder-logo-6.svg" alt="Partner 6" class="w-full h-full object-contain p-3 scale-100" onerror="this.style.display='none'" />
+            </button>
+          </div>
         </div>
         <div id="logoFloatingPopover" role="tooltip" class="pointer-events-none fixed z-50 w-64 sm:w-72 bg-[#252525] border border-[#72FA7A] p-4 shadow-2xl opacity-0 scale-95 transition-all duration-200">
           <div class="flex items-center justify-between gap-2 mb-1.5">
@@ -1043,6 +1004,10 @@
           <button type="button" data-work-filter="TYPOGRAPHY" class="work-filter-btn px-3 sm:px-3.5 py-1.5 rounded-full font-mono-tech text-[10px] sm:text-xs font-medium bg-[#252525] text-[#8E8E93] border border-[#2E2E2E] cursor-pointer">TYPOGRAPHY</button>
           <button type="button" data-work-filter="UI/UX" class="work-filter-btn px-3 sm:px-3.5 py-1.5 rounded-full font-mono-tech text-[10px] sm:text-xs font-medium bg-[#252525] text-[#8E8E93] border border-[#2E2E2E] cursor-pointer">UI/UX</button>
           <button type="button" data-work-filter="DIGITAL ART" class="work-filter-btn px-3 sm:px-3.5 py-1.5 rounded-full font-mono-tech text-[10px] sm:text-xs font-medium bg-[#252525] text-[#8E8E93] border border-[#2E2E2E] cursor-pointer">DIGITAL ART</button>
+          <button type="button" data-work-filter="LAYOUT" class="work-filter-btn px-3 sm:px-3.5 py-1.5 rounded-full font-mono-tech text-[10px] sm:text-xs font-medium bg-[#252525] text-[#8E8E93] border border-[#2E2E2E] cursor-pointer">LAYOUT</button>
+          <button type="button" data-work-filter="LOGO" class="work-filter-btn px-3 sm:px-3.5 py-1.5 rounded-full font-mono-tech text-[10px] sm:text-xs font-medium bg-[#252525] text-[#8E8E93] border border-[#2E2E2E] cursor-pointer">LOGO</button>
+          <button type="button" data-work-filter="POSTER" class="work-filter-btn px-3 sm:px-3.5 py-1.5 rounded-full font-mono-tech text-[10px] sm:text-xs font-medium bg-[#252525] text-[#8E8E93] border border-[#2E2E2E] cursor-pointer">POSTER</button>
+          <button type="button" data-work-filter="MISCELLANEOUS" class="work-filter-btn px-3 sm:px-3.5 py-1.5 rounded-full font-mono-tech text-[10px] sm:text-xs font-medium bg-[#252525] text-[#8E8E93] border border-[#2E2E2E] cursor-pointer">MISCELLANEOUS</button>
         </div>
       </div>
 
@@ -1079,7 +1044,6 @@
             <button type="button" disabled class="px-4 py-2 bg-[#252525] border border-[#2E2E2E] font-mono-tech text-xs uppercase text-white/40 cursor-not-allowed">Read Full ToS</button>
           </div>
         </div>
-        <!-- GANTI src="placeholder-tos.jpg" -->
         <div class="lg:col-span-4 p-4 sm:p-5 bg-[#141414] border-t lg:border-t-0 border-[#2E2E2E] flex">
           <div data-slot="tos-visual-placeholder" class="image-drop-slot slot-crosshair w-full min-h-[180px] border border-dashed border-white/25 overflow-hidden relative">
             <img src="placeholder-tos.jpg" alt="Terms of Service Visual" class="absolute inset-0 w-full h-full object-cover z-0" onerror="this.style.display='none'" />
@@ -1120,7 +1084,6 @@
 
           <div data-parallax="10" class="p-3 bg-[#141414] border border-[#2E2E2E] flex items-center justify-center flex-1 shadow-xl">
             <div id="vnCommsParallaxFrame" class="comms-glitch-active relative w-full aspect-[3/4] mx-auto max-w-[260px] sm:max-w-[330px]">
-              <!-- GANTI src="placeholder-vn-idle.png" -->
               <div id="vnPortraitDefault" data-slot="vn-comms-portrait" class="image-drop-slot slot-crosshair comms-scanlines relative w-full h-full border border-dashed border-[#2859FF]/75 overflow-hidden">
                 <img src="placeholder-vn-idle.png" alt="VN Default Portrait" class="absolute inset-0 w-full h-full object-cover z-0" onerror="this.style.display='none'" />
                 <div class="relative z-10 w-full h-full p-4 flex flex-col justify-between">
@@ -1132,7 +1095,6 @@
                   <div class="flex justify-between font-mono-tech text-[9px] sm:text-[10px] text-white/50 uppercase"><span>SIGNAL: 98%</span><span class="text-[#2859FF] font-bold">ENCRYPTED</span></div>
                 </div>
               </div>
-              <!-- GANTI src="placeholder-vn-gift.png" -->
               <div id="vnPortraitGift" data-slot="vn-comms-portrait-gift" class="hidden image-drop-slot slot-crosshair comms-scanlines relative w-full h-full border border-dashed border-[#72FA7A] bg-[#16261a] overflow-hidden">
                 <img src="placeholder-vn-gift.png" alt="VN Gift Portrait" class="absolute inset-0 w-full h-full object-cover z-0" onerror="this.style.display='none'" />
                 <div class="relative z-10 w-full h-full p-4 flex flex-col justify-between">
@@ -1155,7 +1117,6 @@
         <div class="lg:col-span-7 flex flex-col gap-3 sm:gap-4">
           <div data-parallax="-5" class="p-3.5 sm:p-4 bg-[#171717] border border-[#2E2E2E] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 shadow-lg">
             <div class="relative z-10 flex items-center gap-3">
-              <!-- GANTI src="placeholder-chat-avatar.jpg" -->
               <div data-slot="chat-avatar" class="image-drop-slot w-10 h-10 sm:w-11 sm:h-11 border border-dashed border-white/30 flex items-center justify-center shrink-0 overflow-hidden relative">
                 <img src="placeholder-chat-avatar.jpg" alt="Chat Avatar" class="absolute inset-0 w-full h-full object-cover z-0" onerror="this.style.display='none'" />
                 <span class="relative z-10 font-mono-tech text-[7px] text-white/45">SLOT</span>
@@ -1210,7 +1171,7 @@
     </div>
   </footer>
 
-  <!-- CV VIEWER OVERLAY (Typo fixed: <div instead of <!div) -->
+  <!-- CV VIEWER OVERLAY -->
   <div id="cvModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-8">
     <div id="cvModalBackdrop" class="modal-backdrop absolute inset-0 bg-black/85 backdrop-blur-sm cursor-pointer"></div>
     <div class="modal-panel relative z-10 w-full max-w-3xl max-h-[90vh] bg-[#1E1E1E] border border-[#72FA7A] flex flex-col overflow-hidden shadow-2xl">
@@ -1244,43 +1205,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // [EDIT DI SINI] — SUMBER GAMBAR UNTUK LOGO MARQUEE & WORKS
-    // Cukup ganti teks path file gambar di dalam tanda kutip '...'
-    // =========================================================================
-    const MEDIA_SOURCES = {
-      marqueeLogos: [
-        'placeholder-logo-1.svg',
-        'placeholder-logo-2.svg',
-        'placeholder-logo-3.svg',
-        'placeholder-logo-4.svg',
-        'placeholder-logo-5.svg',
-        'placeholder-logo-6.svg'
-      ],
-      works: {
-        '01': {
-          slide1: 'placeholder-work-01-a.jpg',
-          slide2: 'placeholder-work-01-b.jpg',
-          modal:  'placeholder-work-01-full.jpg'
-        },
-        '02': {
-          slide1: 'placeholder-work-02-a.jpg',
-          slide2: 'placeholder-work-02-b.jpg',
-          modal:  'placeholder-work-02-full.jpg'
-        },
-        '03': {
-          slide1: 'placeholder-work-03-a.jpg',
-          slide2: 'placeholder-work-03-b.jpg',
-          modal:  'placeholder-work-03-full.jpg'
-        },
-        '04': {
-          slide1: 'placeholder-work-04-a.jpg',
-          slide2: 'placeholder-work-04-b.jpg',
-          modal:  'placeholder-work-04-full.jpg'
-        }
-      }
-    };
-
     function el(tag, className, text) {
       const node = document.createElement(tag);
       if (className) node.className = className;
@@ -1557,7 +1481,7 @@
     });
     document.getElementById('resetPokeBtn').addEventListener('click', () => {
       portraitClicks = 0; portraitClickCounter.textContent = '00'; pushHistory('stage1');
-      portraitSpeechText.textContent = "H-hey! Welcome to my dossier~ Feel free to poke my portrait! (´• ω •`)";
+      portraitSpeechText.textContent = "H-hey! Welcome to my dossier~ Feel free to look around! (´• ω •`)";
       showToast('Poke count reset to 0!');
     });
     const psToolbar = document.getElementById('psToolbar');
@@ -1674,32 +1598,27 @@
     });
     cdTonearm.addEventListener('pointerup', (e) => { isDraggingPin = false; cdTonearm.releasePointerCapture(e.pointerId); });
 
-    // LOGO MARQUEE
+    // LOGO MARQUEE (Popover metadata only; <img> tags live directly in HTML)
     const PARTNER_LOGOS = [
-      { code: 'STUDIO // 01', name: 'Kinetik Foundry', scope: 'Brand Identity', story: 'Collaborated on modular identity system and stencil logotype.' },
-      { code: 'STUDIO // 02', name: 'Nocturne Lab', scope: 'Key Visual', story: 'Directed stylized cel-shaded key visuals and cover art.' },
-      { code: 'PRESS // 03', name: 'Arka Press', scope: 'Editorial Grid', story: 'Engineered multi-column Swiss editorial grids for zine editions.' },
-      { code: 'DIGITAL // 04', name: 'Synthetix UI', scope: 'Design System', story: 'Built dark-mode UI component tokens and landing architecture.' },
-      { code: 'EVENT // 05', name: 'Monolith Fest', scope: 'Festival ID', story: 'Designed stage graphics, credentials, and kinetic bumpers.' },
-      { code: 'BRAND // 06', name: 'Vektor Goods', scope: 'Packaging', story: 'Created industrial packaging labels and stamp monograms.' }
+      { code: 'COMMUNITY', name: 'Virtunix', scope: 'Promotional Materials', story: 'Collaborated in creating promotional materials and merchandise for talents.' },
+      { code: 'COMMUNITY', name: 'Eternoia', scope: 'Promotional Materials', story: 'Directed stylized cel-shaded key visuals and cover art.' },
+      { code: 'VTUBER', name: 'Fania Anelia', scope: 'Background Illustration', story: 'Designed custom streaming backgrounds to create immersive and visually cohesive environments for VTuber talents.' },
+      { code: 'TBA', name: 'TBA', scope: 'TBA', story: 'TBA.' },
+      { code: 'TBA', name: 'TBA', scope: 'TBA', story: 'TBA.' },
+      { code: 'TBA', name: 'TBA', scope: 'TBA', story: 'TBA.' }
     ];
     const logoMarqueeTrack = document.getElementById('logoMarqueeTrack');
     const logoMarqueeWrapper = document.getElementById('logoMarqueeWrapper');
     const logoPopover = document.getElementById('logoFloatingPopover');
     function buildMarquee() {
-      logoMarqueeTrack.replaceChildren();
-      PARTNER_LOGOS.concat(PARTNER_LOGOS).forEach((p, i) => {
-        const btn = el('button', 'relative mx-2 sm:mx-2.5 w-[160px] sm:w-[200px] h-[64px] sm:h-[72px] bg-[#252525] border border-[#2E2E2E] hover:border-[#72FA7A] flex items-center justify-center font-mono-tech text-[10px] sm:text-xs text-white/40 cursor-pointer shrink-0 overflow-hidden');
-        btn.type = 'button';
-        const imgSrc = MEDIA_SOURCES.marqueeLogos[i % MEDIA_SOURCES.marqueeLogos.length];
-        if (imgSrc) {
-          const img = el('img', 'absolute inset-0 w-full h-full object-contain p-3 z-0');
-          img.src = imgSrc;
-          img.alt = p.name;
-          img.onerror = function() { this.style.display = 'none'; };
-          btn.appendChild(img);
-        }
-        btn.appendChild(el('span', 'relative z-10', '[LOGO SLOT]'));
+      const originals = Array.from(logoMarqueeTrack.querySelectorAll('.marquee-logo-btn'));
+      originals.forEach((btn) => {
+        logoMarqueeTrack.appendChild(btn.cloneNode(true));
+      });
+
+      logoMarqueeTrack.querySelectorAll('.marquee-logo-btn').forEach((btn) => {
+        const p = PARTNER_LOGOS[Number(btn.dataset.partner)];
+        if (!p) return;
         btn.addEventListener('mouseenter', () => {
           document.getElementById('popoverPartnerCode').textContent = p.code;
           document.getElementById('popoverPartnerScope').textContent = p.scope;
@@ -1715,11 +1634,10 @@
           logoMarqueeWrapper.classList.remove('is-paused');
           logoPopover.classList.add('opacity-0', 'scale-95'); logoPopover.classList.remove('opacity-100', 'scale-100');
         });
-        logoMarqueeTrack.appendChild(btn);
       });
     }
 
-    // WORKS (KINETIK LINKS TO SEPARATE kinetik.html FILE)
+    // WORKS (Gambar & imgClass langsung di tiap objek PORTFOLIO_WORKS)
     const PORTFOLIO_WORKS = [
       {
         index: '01',
@@ -1729,55 +1647,72 @@
         hasSecondSlide: true,
         collaborators: ['AL'],
         software: ['Ai', 'Ps', 'Id'],
+        slide1: 'placeholder-work-01-a.jpg',
+        slide2: 'placeholder-work-01-b.jpg',
+        modal:  'placeholder-work-01-full.jpg',
+        imgClass: 'object-cover object-center',
         summary: 'PARANGGA is a decorative typeface inspired by Batik Parang Solo, featuring slender, ornamental, and dynamic letterforms.',
         description: 'PARANGGA is a decorative typeface inspired by the traditional Batik Parang Solo motif, incorporating its distinctive diagonal patterns and curves into slender, ornamental, and dynamic letterforms.',
-        applyLabel: 'Visit →',
-        applyHint: 'Open new page for Parangga Display Typeface',
-        applyUrl: 'kinetik.html',
+        applyLabel: 'Learn More →',
+        applyHint: 'Open new page for Parangga Display Typeface.',
+        applyUrl: 'paranggafont.html',
         isInternalPage: true
       },
       {
         index: '02',
-        title: 'Monolith Display Type',
-        category: 'TYPOGRAPHY',
-        publishDate: '02 Dec 2026',
+        title: 'MetaVora Brand Identity System',
+        category: 'BRANDING',
+        category2: 'LOGO',
+        publishDate: '2 Aug 2026',
         hasSecondSlide: true,
         collaborators: ['AL'],
         software: ['Gl', 'Ai', 'Id'],
-        summary: 'Custom high-contrast display typeface paired with a brutalist architecture specimen.',
-        description: 'An experimental italic display typeface crafted in Glyphs 3 and refined in Illustrator. Includes custom ligatures, specimen posters, and editorial spread layouts demonstrating rhythm and contrast in large-scale headlines.',
-        applyLabel: 'Open Type Specimen ↗',
-        applyHint: 'Applied on digital specimen showcase',
+        slide1: 'placeholder-work-02-a.jpg',
+        slide2: 'placeholder-work-02-b.jpg',
+        modal:  'placeholder-work-02-full.jpg',
+        imgClass: 'object-cover object-center',
+        summary: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        applyLabel: 'Learn More ↗',
+        applyHint: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
         applyUrl: '',
         isInternalPage: false
       },
       {
         index: '03',
-        title: 'Synthetix Design System',
+        title: 'TBA',
         category: 'UI/UX',
-        publishDate: '19 Nov 2025',
+        publishDate: 'TBA',
         hasSecondSlide: true,
         collaborators: ['SU', 'NF', 'AL'],
         software: ['Fg', 'Ae'],
-        summary: 'Responsive creative studio web platform and dark-mode component token library.',
-        description: 'Designed an end-to-end dark-mode design system in Figma with 80+ interactive components, typographic scale tokens, responsive breakpoint grids, and micro-interaction specs handed off directly to front-end engineering.',
-        applyLabel: 'Visit Live Interface ↗',
-        applyHint: 'Applied on Synthetix web platform',
+        slide1: 'placeholder-work-03-a.jpg',
+        slide2: 'placeholder-work-03-b.jpg',
+        modal:  'placeholder-work-03-full.jpg',
+        imgClass: 'object-cover object-center',
+        summary: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        applyLabel: 'Learn More ↗',
+        applyHint: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
         applyUrl: '',
         isInternalPage: false
       },
       {
         index: '04',
-        title: 'Nocturne Key Visual',
+        title: 'TBA',
         category: 'DIGITAL ART',
-        publishDate: '28 Aug 2026',
+        publishDate: 'TBA',
         hasSecondSlide: true,
         collaborators: ['NL', 'AL'],
         software: ['Ps', 'Ai', 'Ae'],
-        summary: 'Stylized character key visual, custom title lettering, and promotional cover artwork.',
-        description: 'Created promotional key visual artwork combining crisp cel-shaded illustration composition, custom title lettering, halftone texture overlays, and animated teaser assets tailored for a fanpage & community release.',
-        applyLabel: 'Open Fanpage Post ↗',
-        applyHint: 'Applied on Nocturne fanpage socials',
+        slide1: 'placeholder-work-04-a.jpg',
+        slide2: 'placeholder-work-04-b.jpg',
+        modal:  'placeholder-work-04-full.jpg',
+        imgClass: 'object-cover object-top',
+        summary: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        applyLabel: 'Learn More ↗',
+        applyHint: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
         applyUrl: '',
         isInternalPage: false
       }
@@ -1804,11 +1739,11 @@
 
       const b = document.getElementById('projectModalBody');
       b.replaceChildren();
-      const media = MEDIA_SOURCES.works[w.index] || {};
+      const fitClass = w.imgClass || 'object-cover object-center';
       const heroSlot = el('div', 'image-drop-slot slot-crosshair w-full aspect-[16/9] border border-dashed border-white/25 overflow-hidden relative');
-      if (media.modal) {
-        const modalImg = el('img', 'absolute inset-0 w-full h-full object-cover z-0');
-        modalImg.src = media.modal;
+      if (w.modal) {
+        const modalImg = el('img', `absolute inset-0 w-full h-full ${fitClass} z-0`);
+        modalImg.src = w.modal;
         modalImg.alt = w.title;
         modalImg.onerror = function() { this.style.display = 'none'; };
         heroSlot.appendChild(modalImg);
@@ -1842,7 +1777,7 @@
     function renderWorks(cat) {
       worksGrid.replaceChildren();
       (cat === 'ALL' ? PORTFOLIO_WORKS : PORTFOLIO_WORKS.filter((w) => w.category === cat)).forEach((w, idx) => {
-        const media = MEDIA_SOURCES.works[w.index] || {};
+        const fitClass = w.imgClass || 'object-cover object-center';
         const card = el('article', 'work-card-enter group border-r border-b border-[#2E2E2E] p-4 sm:p-7 flex flex-col justify-between bg-[#1E1E1E] hover:bg-[#252525] transition-colors cursor-pointer');
         card.style.animationDelay = (idx * 65) + 'ms';
         const inner = el('div', 'relative z-10 flex flex-col justify-between h-full');
@@ -1852,9 +1787,9 @@
         const track = el('div', 'work-slide-track' + (w.hasSecondSlide ? ' has-second-slide' : ''));
 
         const slide1 = el('div', 'image-drop-slot slot-crosshair w-1/2 h-full shrink-0 relative overflow-hidden');
-        if (media.slide1) {
-          const s1Img = el('img', 'absolute inset-0 w-full h-full object-cover z-0');
-          s1Img.src = media.slide1;
+        if (w.slide1) {
+          const s1Img = el('img', `absolute inset-0 w-full h-full ${fitClass} z-0`);
+          s1Img.src = w.slide1;
           s1Img.alt = w.title + ' Slide 1';
           s1Img.onerror = function() { this.style.display = 'none'; };
           slide1.appendChild(s1Img);
@@ -1864,9 +1799,9 @@
         slide1.appendChild(s1Overlay);
 
         const slide2 = el('div', 'image-drop-slot slot-crosshair w-1/2 h-full bg-[#161B2E] shrink-0 relative overflow-hidden');
-        if (media.slide2) {
-          const s2Img = el('img', 'absolute inset-0 w-full h-full object-cover z-0');
-          s2Img.src = media.slide2;
+        if (w.slide2) {
+          const s2Img = el('img', `absolute inset-0 w-full h-full ${fitClass} z-0`);
+          s2Img.src = w.slide2;
           s2Img.alt = w.title + ' Slide 2';
           s2Img.onerror = function() { this.style.display = 'none'; };
           slide2.appendChild(s2Img);
@@ -1896,13 +1831,148 @@
     document.getElementById('projectModalBackdrop').addEventListener('click', () => animateCloseModal(projectModal));
 
     // VISUAL NOVEL CHAT
-    const VN_NODES = {
-      root: { title: 'DIALOGUE BRANCH // ROOT MENU', choices: [{ label: '1. Contact', text: 'I want to reach out directly!', reply: 'Pick a platform below and press SEND:', next: 'contact' }, { label: '2. FAQ Commission', text: 'I have commission questions.', reply: 'Currently UNAVAILABLE, but here are common FAQs:', next: 'faq' }, { label: '3. Just Chatting', text: 'Just saying hi!', reply: 'Ayo! What do you want to chat about?', next: 'chat' }] },
-      contact: { title: 'BRANCH 01 // CONTACT PLATFORMS', choices: [{ label: 'Email · alarathan@gmail.com', text: 'Reach via Email!', reply: 'Opening mail client...', url: 'mailto:alarathan@gmail.com', next: 'contact' }, { label: 'Instagram · @than4lara', text: 'DM on Instagram!', reply: 'Opening Instagram...', url: 'https://instagram.com/than4lara', ext: true, next: 'contact' }, { label: 'X / Twitter · @than4lara', text: 'Chat on X!', reply: 'Opening X...', url: 'https://x.com/than4lara', ext: true, next: 'contact' }, { label: '← Back', text: 'Back to menu.', reply: 'Alright!', next: 'root' }] },
-      faq: { title: 'BRANCH 02 // FAQ', choices: [{ label: 'Rates', text: 'How does pricing work?', reply: 'Logo systems $120+, Key Visuals $90+, Brand/UI custom quoted.', next: 'faq' }, { label: 'Turnaround', text: 'How long does it take?', reply: 'Posters 4-7 days, full identity/UI 2-3 weeks.', next: 'faq' }, { label: '← Back', text: 'Back to menu.', reply: 'Alright!', next: 'root' }] },
-      chat: { title: 'BRANCH 03 // JUST CHATTING', choices: [{ label: 'Design Stack', text: 'What tools do you use most?', reply: 'Illustrator, Figma, Photoshop, InDesign, Glyphs 3 & After Effects!', next: 'chat' }, { label: 'Music', text: 'Any music recs?', reply: 'Check the spinning CD deck & playlists in Profile above!', next: 'chat' }, { label: '← Back', text: 'Back to menu.', reply: 'Alright!', next: 'root' }] },
-      gift: { title: 'GIFT MENU // PICK A GIFT', choices: [{ label: '💐 Bouquet', text: '*Hands you a bouquet of flowers*', reply: 'E-eh?! Flowers for me...? Makasih banyak, lucu banget! (〃ω〃)', giftLabel: 'Bouquet', next: 'root' }, { label: '☕ Iced Coffee', text: '*Gives you a cold iced coffee*', reply: 'Pas banget lagi begadang ngerjain grid, makasih yaa!', giftLabel: 'Iced Coffee', next: 'root' }, { label: '🎀 Phone Strap', text: '*Hands you a retro phone strap*', reply: 'Lucu banget charm-nya!! Langsung aku pasang deh!', giftLabel: 'Phone Strap', next: 'root' }, { label: '← Back', text: 'Maybe later.', reply: 'Alright, no worries!', next: 'root' }] }
-    };
+
+const VN_NODES = {
+  root: {
+    title: 'DIALOGUE BRANCH // ROOT MENU',
+    choices: [
+      {
+        label: '1. Contact',
+        text: 'Sooo... how do I reach you?',
+        reply: 'Oh? Looking for me? Hehe. Pick your preferred platform and let\'s get in touch!',
+        next: 'contact'
+      },
+      {
+        label: '2. FAQ Commission',
+        text: 'I have a few questions about commissions.',
+        reply: 'Ah, the commission desk! It\'s currently closed for a little maintenance, but I do have some answers prepared for you.',
+        next: 'faq'
+      },
+      {
+        label: '3. Just Chatting',
+        text: 'Nothing in particular. Just dropping by!',
+        reply: 'Oh, hey! Welcome to my little corner of the internet. What\'s on your mind?',
+        next: 'chat'
+      }
+    ]
+  },
+
+  contact: {
+    title: 'BRANCH 01 // CONTACT PLATFORMS',
+    choices: [
+      {
+        label: 'Email · alarathan@gmail.com',
+        text: 'Let\'s go old-school. Email it is!',
+        reply: 'A proper email? How professional of us. Opening your mail client... see you there!',
+        url: 'mailto:alarathan@gmail.com',
+        next: 'contact'
+      },
+      {
+        label: 'Instagram · @than4lara',
+        text: 'I\'ll slide into your DMs!',
+        reply: 'Straight to the DMs, huh? Sounds good. Just don\'t leave me on read. (￣▽￣)',
+        url: 'https://instagram.com/than4lara',
+        ext: true,
+        next: 'contact'
+      },
+      {
+        label: 'X / Twitter · @than4lara',
+        text: 'Let\'s talk on X!',
+        reply: 'Ah yes, the bird app. Well, technically not a bird anymore. Anyway, see you there!',
+        url: 'https://x.com/than4lara',
+        ext: true,
+        next: 'contact'
+      },
+      {
+        label: '← Back',
+        text: 'Wait, let me check something else.',
+        reply: 'Take your time! I\'ll be right here.',
+        next: 'root'
+      }
+    ]
+  },
+
+  faq: {
+    title: 'BRANCH 02 // FAQ',
+    choices: [
+      {
+        label: 'Rates',
+        text: 'So... how much are we talking?',
+        reply: 'Ah, the million-dollar question! Well, not literally. Here\'s a rough starting point:\n\n• Logo Systems — $120+\n• Key Visuals — $90+\n• Brand / UI — Custom quoted\n\nFinal prices may vary depending on the project\'s scope and complexity!',
+        next: 'faq'
+      },
+      {
+        label: 'Turnaround',
+        text: 'How long until I get my stuff?',
+        reply: 'Good things take time, unfortunately. Here\'s the usual estimate:\n\n• Posters — 4–7 days\n• Full Identity / UI — 2–3 weeks\n\nThe timeline might change depending on the workload. I\'ll keep you posted!',
+        next: 'faq'
+      },
+      {
+        label: '← Back',
+        text: 'Got it. Let\'s go back.',
+        reply: 'Hope that cleared things up a little!',
+        next: 'root'
+      }
+    ]
+  },
+
+  chat: {
+    title: 'BRANCH 03 // JUST CHATTING',
+    choices: [
+      {
+        label: 'Design Stack',
+        text: 'What do you use to make all that stuff?',
+        reply: 'Oh, my little digital toolbox! Mostly Illustrator, Figma, Photoshop, InDesign, Glyphs 3, and After Effects.\n\nA lot of tabs, a questionable amount of layers, and probably a few unsaved files.',
+        next: 'chat'
+      },
+      {
+        label: 'Music',
+        text: 'What have you been listening to lately?',
+        reply: 'Ooh, music! I actually have a little CD deck and some playlists displayed in my profile above. Feel free to take a peek!',
+        next: 'chat'
+      },
+      {
+        label: '← Back',
+        text: 'Alright, back to the menu.',
+        reply: 'Back to the main screen we go!',
+        next: 'root'
+      }
+    ]
+  },
+
+  gift: {
+    title: 'GIFT MENU // PICK A GIFT',
+    choices: [
+      {
+        label: '💐 Bouquet',
+        text: '*Hands you a bouquet of flowers*',
+        reply: 'E-EH?! For me?! You didn\'t have to... but, um, thank you! They\'re really pretty. I\'ll treasure them! (〃ω〃)',
+        giftLabel: 'Bouquet',
+        next: 'root'
+      },
+      {
+        label: '☕ Iced Coffee',
+        text: '*Gives you a cup of iced coffee*',
+        reply: 'WAIT, you actually brought me coffee?! Perfect timing. I was about to enter my 3 AM design arc. You\'re a lifesaver!',
+        giftLabel: 'Iced Coffee',
+        next: 'root'
+      },
+      {
+        label: '🎀 Phone Strap',
+        text: '*Hands you a cute retro phone strap*',
+        reply: 'WAIT, THIS IS SO CUTE?! Look at the little charm!! I\'m putting this on my phone right away. Thank youuu!',
+        giftLabel: 'Phone Strap',
+        next: 'root'
+      },
+      {
+        label: '← Back',
+        text: 'Maybe some other time.',
+        reply: 'No worries! The gift shop isn\'t going anywhere. Probably.',
+        next: 'root'
+      }
+    ]
+  }
+};
     const vnChat = document.getElementById('vnChatMessages');
     const vnChoices = document.getElementById('vnDialogueChoices');
     const vnInput = document.getElementById('vnTypingInput');
@@ -1941,8 +2011,8 @@
     }
     function initChat() {
       vnChat.replaceChildren();
-      addBubble('owner', 'Hey there! Welcome to my visual novel comms terminal.');
-      addBubble('owner', 'Pick a dialogue option below, or click + to send a gift!');
+      addBubble('owner', 'Oh, a visitor. How unexpected.');
+      addBubble('owner', 'You came all this way, might as well stay for a bit. What\'s up?');
       renderNode('root');
     }
     function closePlusMenu() { vnPlusMenu.classList.remove('is-showing'); vnPlusMenu.classList.add('hidden'); vnPlusBtn.classList.remove('is-open'); }
@@ -1962,7 +2032,7 @@
       if (c.url) setTimeout(() => { c.ext ? window.open(c.url, '_blank', 'noopener,noreferrer') : (window.location.href = c.url); }, 780);
     });
     document.getElementById('resetChatBtn').addEventListener('click', initChat);
-    const SEEN = ['Last seen just now · tweaking Bezier curves', 'Last seen 2m ago · brewing iced coffee', 'Last seen 5m ago · kerning display ligatures'];
+    const SEEN = ['Last seen just now · tweaking Bezier curves', 'Last seen 2m ago · brewing iced matcha', 'Last seen 5m ago · kerning display ligatures'];
     let seenI = 0;
     document.getElementById('lastSeenCycleBtn').addEventListener('click', () => { seenI = (seenI + 1) % SEEN.length; document.getElementById('lastSeenText').textContent = SEEN[seenI]; });
 
@@ -2009,23 +2079,10 @@
 
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { animateCloseModal(cvModal); animateCloseModal(projectModal); } });
 
-    function runLoadingScreen(onDone) {
-      const overlay = document.getElementById('loadingOverlay');
-      const fill = document.getElementById('loadingMeterFill');
-      const pct = document.getElementById('loadingPercent');
-      if (!overlay || !fill || !pct) { if (onDone) onDone(); return; }
-      let val = 0;
-      const timer = setInterval(() => {
-        val = Math.min(100, val + Math.floor(Math.random() * 14) + 6);
-        fill.style.width = val + '%'; pct.textContent = String(val).padStart(2, '0') + '%';
-        if (val >= 100) { clearInterval(timer); setTimeout(() => { overlay.classList.add('is-done'); if (onDone) onDone(); }, 220); }
-      }, 55);
-    }
-
     window.onload = function () {
       resizeHeroCanvas(); buildRuler(); updateRuler(); updateClock(); setInterval(updateClock, 1000);
       renderHeroPills(); buildMarquee(); pickTrack(); renderWorks('ALL'); initChat();
-      runLoadingScreen(() => { playYearCountdown(); });
+      playYearCountdown();
       requestAnimationFrame(drawHeroSwirl); requestAnimationFrame(animCur); requestAnimationFrame(spinLoop);
     };
   </script>
