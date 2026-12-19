@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="icon" type="image/jpg" href="favicon.jpg">
+  <link rel="icon" type="image/jpg" href="Untitled21_20260724101551 - Copy.png">
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Geist+Pixel&display=swap"
     rel="stylesheet"
@@ -1644,12 +1644,12 @@
         title: 'Parangga Display Typeface',
         category: 'TYPOGRAPHY',
         publishDate: '18 Oct 2026',
-        hasSecondSlide: true,
+        hasSecondSlide: false,
         collaborators: ['AL'],
         software: ['Ai', 'Ps', 'Id'],
-        slide1: 'placeholder-work-01-a.jpg',
+        slide1: 'parangga-head.png',
         slide2: 'placeholder-work-01-b.jpg',
-        modal:  'placeholder-work-01-full.jpg',
+        modal:  'parangga-head.png',
         imgClass: 'object-cover object-center',
         summary: 'PARANGGA is a decorative typeface inspired by Batik Parang Solo, featuring slender, ornamental, and dynamic letterforms.',
         description: 'PARANGGA is a decorative typeface inspired by the traditional Batik Parang Solo motif, incorporating its distinctive diagonal patterns and curves into slender, ornamental, and dynamic letterforms.',
@@ -1795,7 +1795,7 @@
           slide1.appendChild(s1Img);
         }
         const s1Overlay = el('div', 'relative z-10 w-full h-full p-3 flex flex-col justify-between');
-        s1Overlay.append(el('span', 'font-mono-tech text-[9px] sm:text-[10px] text-white/45', 'SLIDE 01 // PROJECT-' + w.index), el('span', 'font-mono-tech text-[9px] sm:text-[10px] text-white/35 text-center', '[ Primary Artwork Placeholder ]'), el('span', 'font-mono-tech text-[8px] sm:text-[9px] text-[#72FA7A]/70 text-right', 'HOVER TO SLIDE →'));
+        s1Overlay.append(el('span', 'font-mono-tech text-[9px] sm:text-[10px] text-white/45', 'SLIDE 01 // PROJECT-' + w.index), el('span', 'font-mono-tech text-[8px] sm:text-[9px] text-[#72FA7A]/70 text-right', 'HOVER TO SLIDE →'));
         slide1.appendChild(s1Overlay);
 
         const slide2 = el('div', 'image-drop-slot slot-crosshair w-1/2 h-full bg-[#161B2E] shrink-0 relative overflow-hidden');
@@ -1807,7 +1807,7 @@
           slide2.appendChild(s2Img);
         }
         const s2Overlay = el('div', 'relative z-10 w-full h-full p-3 flex flex-col justify-between');
-        s2Overlay.append(el('span', 'font-mono-tech text-[9px] sm:text-[10px] text-[#72FA7A]', 'SLIDE 02 // PROJECT-' + w.index), el('span', 'font-mono-tech text-[9px] sm:text-[10px] text-white/55 text-center', '[ Empty Slide 2 Placeholder ]'), el('span', 'font-mono-tech text-[8px] sm:text-[9px] text-white/40 text-right', 'CLICK FOR DETAILS'));
+        s2Overlay.append(el('span', 'font-mono-tech text-[9px] sm:text-[10px] text-[#72FA7A]', 'SLIDE 02 // PROJECT-' + w.index), el('span', 'font-mono-tech text-[8px] sm:text-[9px] text-white/40 text-right', 'CLICK FOR DETAILS'));
         slide2.appendChild(s2Overlay);
 
         track.append(slide1, slide2); viewport.appendChild(track);
